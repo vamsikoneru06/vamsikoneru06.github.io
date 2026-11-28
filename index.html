@@ -760,6 +760,28 @@ footer{color:rgba(245,243,236,.75)}
 #work,#creds,.tkwrap{overflow-x:clip}
 .tkwrap{position:relative;z-index:2;padding-block:14px}
 
+/* ---------- origin: the notebook pins and the torch walks the thread (desktop) ---------- */
+.torchc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;border-radius:14px;transition:opacity .6s}
+.origin:not(.torch) .torchc,.origin.lit .torchc{opacity:0}
+.otip{display:none}
+.origin.torch{height:calc(100svh - 44px + 180vh);padding:0;overflow:clip}
+.origin.torch .ostick{position:sticky;top:44px;height:calc(100svh - 44px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px max(4vw,16px) 92px;overflow:hidden}
+.origin.torch .ohint{position:absolute;top:18px;left:0;right:0;margin:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:6}
+.origin.torch .otip{display:inline;font:12px var(--pix);color:#9c9a96;transition:opacity .4s}
+.origin.torch .bookfit{width:100%;max-width:1180px;transform-origin:50% 50%}
+.origin.torch .flash{display:none}
+#chead{display:none}
+.curve #cmeas{stroke:none}
+/* in the dark the thread glows above the darkness and a bead leads it */
+.origin.torch #chead{display:block}
+.origin.torch .curve{z-index:4}
+.origin.torch #cpath{stroke:#7d92ff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(125,146,255,.85));transition:stroke .6s,filter .6s}
+#chead .bead{fill:var(--tom);stroke:var(--paper);stroke-width:2.5}
+#chead .halo{fill:rgba(239,75,50,.25);transform-box:fill-box;transform-origin:center;animation:hpulse 1.6s ease-out infinite}
+@keyframes hpulse{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.origin.torch.done #cpath,.origin.torch.lit #cpath{stroke:var(--cob);filter:none}
+.origin.torch.done #chead,.origin.torch.lit #chead{opacity:0;transition:opacity .5s}
+
 /* ---------- custom scrollbar: paper track, cobalt thumb, tomato on hover ---------- */
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
@@ -882,7 +904,9 @@ footer{color:rgba(245,243,236,.75)}
 </section>
 
 <section class="origin" id="about">
-  <div class="ohint"><button type="button" id="lights">Lights on</button></div>
+ <div class="ostick" id="ostick">
+  <div class="ohint"><button type="button" id="lights">Lights on</button><span class="otip" id="otip">Scroll to follow the thread</span></div>
+  <div class="bookfit" id="bookfit">
   <div class="book" id="book">
     <div class="pg l">
       <div class="runner"><span>01 · ORIGIN</span><span>FIELD NOTES</span></div>
@@ -905,13 +929,16 @@ footer{color:rgba(245,243,236,.75)}
       </ul>
       <div class="pola2"><div class="ph" id="lockpx"></div><p>where it all runs</p></div>
     </div>
-    <svg class="curve" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true"><path id="cpath" pathLength="1" d="M60 600C200 520 120 380 300 360S520 460 560 330 760 120 940 80" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <svg class="curve" id="curve" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true"><path id="cpath" pathLength="1" d="M60 600C200 520 120 380 300 360S520 460 560 330 760 120 940 80" stroke-dasharray="1" stroke-dashoffset="1"/><path id="cmeas" d="M60 600C200 520 120 380 300 360S520 460 560 330 760 120 940 80" fill="none" stroke="none"/><g id="chead"><circle class="halo" r="16"/><circle class="bead" r="6.5"/></g></svg>
     <div class="flash" id="flash"></div>
+    <canvas class="torchc" id="torchc" aria-hidden="true"></canvas>
+  </div>
   </div>
   <div class="stk" style="--r:-10deg;left:4%;top:22%" data-sp=".18">ICON_python<b>PYTHON</b></div>
   <div class="stk round" style="--r:8deg;right:5%;top:16%" data-sp="-.12">ICON_pytorch</div>
   <div class="stk" style="--r:6deg;left:6%;bottom:12%" data-sp="-.2">ICON_kalilinux<b>KALI</b></div>
   <div class="stk round" style="--r:-6deg;right:6%;bottom:14%;background:#2a48e0;border-color:#2a48e0" data-sp=".15"><b style="color:#fff;font-size:12px;text-align:center;line-height:1.3">RJY<br>→ MAA</b></div>
+ </div>
 </section>
 
 <div class="tkwrap"><div class="ticker" aria-hidden="true"><div id="tk"></div><div id="tk2"></div></div>
@@ -1261,7 +1288,56 @@ $("#lights").onclick=()=>setLit(!lit);
 let lastMove=0;
 book.addEventListener("pointermove",e=>{const r=book.getBoundingClientRect();flash.style.setProperty("--fx",e.clientX-r.left+"px");flash.style.setProperty("--fy",e.clientY-r.top+"px");lastMove=performance.now()});
 const stks=$$(".stk");
-function originScroll(){const r=origin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=clamp((innerHeight-r.top)/(r.height+innerHeight*.4));cpath.style.strokeDashoffset=(1-p).toFixed(3);if(!reduce)stks.forEach(s=>s.style.transform=`translateY(${(r.top*+s.dataset.sp).toFixed(1)}px) rotate(var(--r))`);if(!lit&&performance.now()-lastMove>2500){const t=performance.now(),b=book.getBoundingClientRect();flash.style.setProperty("--fx",b.width*(.5+.32*Math.sin(t/1700))+"px");flash.style.setProperty("--fy",b.height*(.42+.22*Math.sin(t/1100))+"px")}}
+/* ---------- the thread: routed through the text in reading order, measured from the real layout ---------- */
+const curve=$("#curve"),cmeas=$("#cmeas"),tc=$("#torchc"),tx=tc.getContext("2d"),ostick=$("#ostick"),bookfit=$("#bookfit");
+// torch mode: on desktop the notebook pins and the torch walks the thread as you scroll; touch screens keep the lights on
+const torchMQ=matchMedia("(hover:hover) and (pointer:fine) and (min-width:821px)");
+let torch=false,tW=0,tH=0,tR=0,tPts=[],tLast=-1,tLen=0,tCur=0,eCur=0;
+const chead=$("#chead");
+function off(el){let x=0,y=0;while(el&&el!==book){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}}
+function buildThread(){const W=book.offsetWidth,H=book.offsetHeight;if(!W||!H)return;tW=W;tH=H;tR=Math.max(130,Math.min(230,Math.min(W/2,H)*.32));
+ const pts=[],sel=[".pg.l .hand",".pg.l .big2",...$$(".pg.l .hw").map((_,i)=>`.pg.l .hw:nth-of-type(${i+1})`),".pg.r .lined",".pg.r .check",".pg.r .pola2"];let dir=1;
+ sel.forEach(s=>{const el=book.querySelector(s);if(!el||!el.offsetWidth)return;const o=off(el),w=el.offsetWidth,h=el.offsetHeight,rows=Math.max(1,Math.round(h/(tR*1.1)));
+  for(let k=0;k<rows;k++){const y=o.y+h*(k+.5)/rows,a=o.x+Math.min(w*.2,tR*.55),b=o.x+w-Math.min(w*.2,tR*.55);
+   // sweep across wide blocks, snaking left/right so the light passes every line
+   if(w>tR*1.3){pts.push(dir>0?[a,y]:[b,y],dir>0?[b,y]:[a,y]);dir=-dir}else pts.push([o.x+w/2,y])}});
+ if(pts.length<2)return;
+ // Catmull-Rom through the points, as cubic Béziers
+ let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+ curve.setAttribute("viewBox",`0 0 ${W} ${H}`);cpath.setAttribute("d",d);cmeas.setAttribute("d",d);
+ const L=cmeas.getTotalLength();tLen=L;tPts=[];
+ // dash in real pixels (pathLength scaling mis-renders in Chrome once the path is rebuilt)
+ cpath.removeAttribute("pathLength");cpath.style.strokeDasharray=`${L.toFixed(1)} ${(L+10).toFixed(1)}`;cpath.style.strokeDashoffset=(L*(1-tCur)).toFixed(1);for(let s=0;s<=L;s+=10){const q=cmeas.getPointAtLength(s);tPts.push([q.x,q.y])}
+ const dpr=Math.min(devicePixelRatio||1,2);tc.width=Math.round(W*dpr);tc.height=Math.round(H*dpr);tx.setTransform(dpr,0,0,dpr,0,0);tLast=-1}
+function drawTorch(t,end){const key=Math.round(t*4000)*10+Math.round(end*9);if(key===tLast||!tPts.length)return;tLast=key;
+ // the bead rides the exact tip of the thread; the torch is centred on it
+ const h=cmeas.getPointAtLength(t*tLen),hx=h.x,hy=h.y;chead.setAttribute("transform",`translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
+ origin.classList.toggle("done",end>=1);
+ tx.globalCompositeOperation="source-over";tx.clearRect(0,0,tW,tH);if(end>=1)return;
+ tx.fillStyle=`rgba(4,4,10,${(.9*(1-end)).toFixed(3)})`;tx.fillRect(0,0,tW,tH);
+ const n=Math.round(t*(tPts.length-1)),R=tR,disc=(x,y,r,a)=>{const g=tx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.6,`rgba(0,0,0,${a*.75})`);g.addColorStop(1,"rgba(0,0,0,0)");tx.fillStyle=g;tx.fillRect(x-r,y-r,2*r,2*r)};
+ tx.globalCompositeOperation="destination-out";
+ // what the torch has passed stays readable
+ for(let i=0;i<n;i+=2)disc(tPts[i][0],tPts[i][1],R*.78,.16);
+ disc(hx,hy,R,1);
+ // warm torch tint at the head
+ tx.globalCompositeOperation="source-over";const g=tx.createRadialGradient(hx,hy,0,hx,hy,R*.9);g.addColorStop(0,"rgba(255,236,190,.16)");g.addColorStop(1,"rgba(255,236,190,0)");tx.fillStyle=g;tx.fillRect(hx-R,hy-R,2*R,2*R)}
+function fitBook(){if(!torch){bookfit.style.transform="";return}const cs=getComputedStyle(ostick),av=ostick.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=ostick.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ bookfit.style.transform=`scale(${Math.min(1,av/(book.offsetHeight*1.04),aw/book.offsetWidth).toFixed(3)})`}
+function setTorch(){torch=torchMQ.matches&&!reduce;origin.classList.toggle("torch",torch);if(torch&&lit&&!origin.dataset.userLit)setLit(false);fitBook();buildThread()}
+setTorch();torchMQ.addEventListener("change",setTorch);
+let tRz;addEventListener("resize",()=>{clearTimeout(tRz);tRz=setTimeout(()=>{fitBook();buildThread()},150)});
+if(document.fonts)document.fonts.ready.then(()=>{fitBook();buildThread()});addEventListener("load",()=>{fitBook();buildThread()});
+$("#lights").addEventListener("click",()=>origin.dataset.userLit="1");
+function originScroll(){const r=origin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ if(torch){// pinned: progress through the pin decides how far the torch has walked
+  const q=clamp((44-r.top)/Math.max(1,r.height-(innerHeight-44))),t=clamp((q-.04)/.8),end=clamp((q-.86)/.1);
+  // ease toward the scroll position every frame so the thread glides instead of jumping with each wheel notch
+  const k=reduce?1:.14;tCur+=(t-tCur)*k;eCur+=(end-eCur)*k;if(Math.abs(t-tCur)<.0004)tCur=t;if(Math.abs(end-eCur)<.002)eCur=end;
+  cpath.style.strokeDashoffset=(tLen*(1-tCur)).toFixed(1);drawTorch(tCur,eCur);$("#otip").style.opacity=q>.02?0:1;
+  if(!reduce)stks.forEach(s=>s.style.transform=`translateY(${(Math.min(0,r.top-44)*.22*+s.dataset.sp).toFixed(1)}px) rotate(var(--r))`);return}
+ const p=clamp((innerHeight-r.top)/(r.height+innerHeight*.4));cpath.style.strokeDashoffset=tLen?(tLen*(1-p)).toFixed(1):(1-p).toFixed(3);if(!reduce)stks.forEach(s=>s.style.transform=`translateY(${(r.top*+s.dataset.sp).toFixed(1)}px) rotate(var(--r))`);if(!lit&&performance.now()-lastMove>2500){const t=performance.now(),b=book.getBoundingClientRect();flash.style.setProperty("--fx",b.width*(.5+.32*Math.sin(t/1700))+"px");flash.style.setProperty("--fy",b.height*(.42+.22*Math.sin(t/1100))+"px")}}
 
 /* ---------- tickers ---------- */
 const TK=["zero-day radar","xss hunting","llm inference from scratch","offline rag","digital forensics","deepfake detection","aws × 2","rajahmundry → chennai"];
