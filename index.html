@@ -815,6 +815,73 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .center{z-index:30;pointer-events:none;width:min(1180px,94vw)}
 .center::before{content:"";position:absolute;left:50%;top:40%;width:min(1000px,110vw);height:96%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(247,246,241,.95) 50%,rgba(247,246,241,.6) 70%,rgba(247,246,241,0));z-index:-1;pointer-events:none}
 
+/* ---------- music player v7: per-track colour, seekable progress, clearer controls ---------- */
+.player{width:350px;padding:14px 16px 14px 14px;gap:16px;grid-template-columns:92px minmax(0,1fr);box-shadow:0 18px 40px -14px rgba(0,0,0,.55),0 0 60px -22px var(--pc,#ef4b32);transition:box-shadow .5s}
+.vinyl{width:92px;height:92px}
+.vinyl svg.rec{filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.vinyl .lbl{fill:var(--pc,#ef4b32);transition:fill .4s}
+.vinyl .arm{right:-2px;top:-8px;width:36px;height:58px}
+.player.lg.dk{background:linear-gradient(180deg,rgba(40,38,34,.8),rgba(18,16,12,.9))}
+.pinfo #pcap{color:color-mix(in srgb,var(--pc,#ef4b32) 45%,#fff)}
+.pinfo b{font-size:24px;margin:2px 0 0}
+.part{display:block;font:12px var(--sans);color:#a9a6a0;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{height:18px}
+.eq i{background:linear-gradient(var(--pc,#ef4b32),color-mix(in srgb,var(--pc,#ef4b32) 35%,#fff))}
+.ptime{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:6px 0 8px;font:11px/1 var(--mono);color:#a9a6a0;font-variant-numeric:tabular-nums}
+.ptime .pbar{position:relative;height:16px;margin:0;background:none;overflow:visible;cursor:pointer;touch-action:none;border-radius:0}
+.ptime .pbar::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.ptime .pbar i{position:absolute;left:0;right:0;top:6px;width:auto;height:4px;border-radius:2px;background:var(--pc,#ef4b32);transform-origin:0 50%}
+.ptime .pbar b{position:absolute;top:3px;left:0;width:10px;height:10px;margin:0 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--pc,#ef4b32) 45%,transparent);transform:scale(0);transition:transform .15s}
+.player:hover .ptime .pbar b,.ptime .pbar:focus-visible b{transform:scale(1)}
+.ptime .pbar:focus-visible{outline:none}
+.pctl{gap:8px}
+.player .pctl button{width:34px;height:34px;border-radius:50%}
+.player .pctl button.big{width:46px;height:46px;border-radius:50%;background:var(--pc,#ef4b32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -4px var(--pc,#ef4b32);transition:background .4s,box-shadow .4s,transform .15s}
+.player .pctl button.big:hover{filter:brightness(1.1)}
+.player .pctl #plistb{margin-left:auto}
+.player.open .pctl #plistb{background:rgba(255,255,255,.22)}
+/* playlist panel */
+.plist{width:350px;padding:14px;background:#17161c;box-shadow:0 24px 50px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
+.plhd{display:flex;justify-content:space-between;align-items:baseline;font:11px var(--pix);color:#e3e1dd;margin-bottom:4px}
+.plhd small{color:#8a8794;font:10px var(--pix)}
+.plist p{margin:0 0 10px;font-size:12.5px;color:#9c9a96}
+.plist ol{margin:0 0 12px;max-height:210px}
+.plist li button{display:grid;grid-template-columns:22px 10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer}
+.plist li .pn{font:11px var(--mono);color:#8a8794;display:flex;gap:2px;align-items:flex-end;height:12px}
+.plist li .pn i{width:3px;height:40%;background:var(--sc);animation:pnb .9s ease-in-out infinite alternate}
+.plist li .pn i:nth-child(2){animation-delay:-.3s}.plist li .pn i:nth-child(3){animation-delay:-.6s}
+@keyframes pnb{to{height:100%}}
+.player:not(.playing) .plist li .pn i{animation-play-state:paused}
+.plist li .psw{width:10px;height:10px;background:var(--sc);border-radius:2px}
+.plist li .pt b{display:block;font:600 14px var(--sans);color:#e9e7e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.plist li .pt small{font:9px var(--pix);color:#8a8794}
+.plist li .pd{font:11px var(--mono);color:#8a8794;font-variant-numeric:tabular-nums}
+.plist li button:hover{background:rgba(255,255,255,.05)}
+.plist li button[aria-current=true]{background:rgba(255,255,255,.08);box-shadow:inset 3px 0 0 var(--sc)}
+.plist li button[aria-current=true] .pt b{color:#fff}
+.spwrap{background:linear-gradient(180deg,rgba(30,215,96,.09),rgba(255,255,255,.03))}
+.sphd .spl{display:inline-flex;align-items:center;gap:7px}
+.sphd .spl svg{width:16px;height:16px}
+.sphd a{padding:5px 10px;border-radius:999px;background:rgba(30,215,96,.12);color:#1ED760;font:700 11px var(--sans)}
+.sphd a:hover{background:#1ED760;color:#0b0b0b}
+.plist .acts label{width:100%;justify-content:center;border:1px dashed rgba(255,255,255,.22);border-radius:10px;min-height:40px;color:#c9c7c2;cursor:pointer}
+.plist .acts label:hover{border-color:var(--pc,#ef4b32);color:#fff}
+@media(max-width:820px){.player{width:min(350px,calc(100vw - 24px))}.part{display:none}.ptime .pbar{display:block}.pinfo b{max-width:none;font-size:18px}.ptime{margin:4px 0 6px}.plist{width:min(350px,calc(100vw - 24px))}}
+/* Spotify card on the board: cover art, a short track list, a play button */
+.spot{width:300px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px;background:#121212}
+.spcov{position:relative;width:96px;height:96px;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 28% 26%,var(--but),transparent 42%),conic-gradient(from 210deg,var(--tom),var(--cob),#1ED760,var(--tom));box-shadow:0 8px 18px -6px rgba(0,0,0,.6)}
+.spcov i{position:absolute;inset:16%;border-radius:50%;background:repeating-radial-gradient(circle,#151515 0 2px,#262626 2px 4px);box-shadow:0 0 0 2px rgba(255,255,255,.18);animation:spin 6s linear infinite;animation-play-state:paused}
+.spcov i::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--tom);box-shadow:inset 0 0 0 4px var(--but)}
+.spot:hover .spcov i{animation-play-state:running}
+.spot .spcov b{position:absolute;left:6px;bottom:6px;font:9px/1.15 var(--pix);color:#fff;text-shadow:0 1px 2px #000}
+.spm{display:grid;gap:4px;align-content:start;min-width:0}
+.spot .spm>b{font:24px/1 var(--serif)}
+.sptl{list-style:none;margin:2px 0 2px;padding:0;display:grid;gap:3px;font:13px var(--sans);color:#d9d9d9}
+.sptl li{display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sptl span{font:10px var(--mono);color:#7a7a7a}
+.sptl li:first-child{color:#1ED760;font-weight:700}
+.card.spot .spb{grid-column:1/-1;justify-self:stretch;text-align:center;margin-top:2px;white-space:nowrap}
+
 /* ---------- meme stickers (original): die-cut white edge, bold, a little crooked ---------- */
 .mm{border-radius:10px;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--ink),6px 10px 18px -6px rgba(30,30,36,.45)}
 .mm:hover{box-shadow:0 0 0 5px #fff,0 0 0 7px var(--ink),8px 16px 26px -8px rgba(30,30,36,.5)}
@@ -945,13 +1012,14 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
     </div>
   </div>
   <div class="player lg dk" id="player" data-cur="play">
-    <div class="vinyl"><svg class="rec" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="vg"><stop offset="0" stop-color="#33312d"/><stop offset="1" stop-color="#0b0b10"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#vg)"/><g fill="none" stroke="#474541" stroke-width=".6"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="24"/></g><path d="M50 6a44 44 0 0 1 38 22" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="17" fill="#ef4b32"/><path d="M50 33a17 17 0 0 1 17 17H50z" fill="#ffb38a"/><path d="M33 50a17 17 0 0 0 17 17V50z" fill="#2a48e0"/><circle cx="50" cy="50" r="3" fill="#1d1b17"/></svg>
+    <div class="vinyl"><svg class="rec" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="vg"><stop offset="0" stop-color="#33312d"/><stop offset="1" stop-color="#0b0b10"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#vg)"/><g fill="none" stroke="#474541" stroke-width=".6"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="24"/></g><path d="M50 6a44 44 0 0 1 38 22" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none"/><circle class="lbl" cx="50" cy="50" r="17" fill="#ef4b32"/><path d="M50 33a17 17 0 0 1 17 17H50z" fill="#ffb38a"/><path d="M33 50a17 17 0 0 0 17 17V50z" fill="#2a48e0"/><circle cx="50" cy="50" r="3" fill="#1d1b17"/></svg>
       <svg class="arm" viewBox="0 0 44 70" aria-hidden="true"><circle cx="34" cy="8" r="7" fill="#d6d4d0" stroke="#1e1e24" stroke-width="2"/><path d="M34 8L30 52 22 62" stroke="#d6d4d0" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="14" y="58" width="12" height="9" rx="2" fill="#ef4b32" transform="rotate(-30 20 62)"/></svg></div>
-    <div class="pinfo"><small id="pcap">NOW SPINNING · ORIGINAL</small><b id="ptitle">Paper Planes</b><div class="eq" id="eq" aria-hidden="true"></div><div class="pbar"><i id="pfill"></i></div>
+    <div class="pinfo"><small id="pcap">NOW SPINNING · ORIGINAL</small><b id="ptitle">Paper Planes</b><span class="part" id="part">Vamsi · made for this site</span><div class="eq" id="eq" aria-hidden="true"></div>
+      <div class="ptime"><span id="pcur">0:00</span><div class="pbar" id="pbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="pfill"></i><b id="pknob"></b></div><span id="pdur">--:--</span></div>
       <div class="pctl"><button type="button" id="pprev" aria-label="Previous track"><svg viewBox="0 0 14 14"><path d="M3 2h2v10H3zM12 2v10L5 7z"/></svg></button><button type="button" class="big" id="pplay" aria-label="Play"><svg viewBox="0 0 14 14" id="picon"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></button><button type="button" id="pnext" aria-label="Next track"><svg viewBox="0 0 14 14"><path d="M9 2h2v10H9zM2 2v10l7-5z"/></svg></button><button type="button" id="plistb" aria-label="Playlist" aria-expanded="false"><svg viewBox="0 0 14 14"><path d="M1 3h12v1.6H1zM1 6.2h12v1.6H1zM1 9.4h8V11H1z"/></svg></button></div></div>
-    <div class="plist" id="plist"><p id="pmsg">Three original psych-synth loops made for this site, plus what's on repeat: Tame Impala previews from Spotify.</p><ol id="ptracks"></ol>
-      <div class="spwrap" id="spwrap"><div class="sphd"><span>ON REPEAT · SPOTIFY PREVIEW</span><a href="https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb" target="_blank" rel="noopener">Open ↗</a></div><div class="spfr" id="spfr"></div></div>
-      <div class="acts"><label><input type="file" id="pfile" accept="audio/*" multiple hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Add MP3s</label></div></div>
+    <div class="plist" id="plist"><div class="plhd"><span>UP NEXT</span><small id="pcount">3 TRACKS</small></div><p id="pmsg">Original psych-synth loops made for this site.</p><ol id="ptracks"></ol>
+      <div class="spwrap" id="spwrap"><div class="sphd"><span class="spl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ED760"/><path d="M6.5 9.4c3.7-1.1 8.1-.8 11.2 1.1M7.2 12.4c3-.9 6.6-.6 9.2 1M7.8 15.2c2.4-.7 5.1-.5 7.1.8" stroke="#0b0b0b" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>ON REPEAT · SPOTIFY</span><a href="https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb" target="_blank" rel="noopener">Open ↗</a></div><div class="spfr" id="spfr"></div></div>
+      <div class="acts"><label><input type="file" id="pfile" accept="audio/*" multiple hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Add your own MP3s</label></div></div>
     <audio id="aud" preload="none" src="music/paper-planes.mp3"></audio>
   </div>
 </section>
@@ -1261,7 +1329,7 @@ const CARDS=[
  ["mini",2330,640,-5,`${twMini}<p><b>TimelineWeave</b> · disk, memory, network</p>`],
  ["mini",300,780,6,`${mgMini}<p><b>micrograd</b> · 97.7% on MNIST</p>`],
  ["note pk",160,1380,-6,`next stop: an internship in AI/ML, full-stack or security.`],
- ["spot",1780,895,3,`<div class="sph">${logo("spotify","#1ED760")}<span>ON REPEAT</span></div><b>Tame Impala</b><small>Let It Happen · Borderline · Eventually</small><button type="button" class="spb" data-spot>▶ Preview on Spotify</button>`],
+ ["spot",1780,895,3,`<div class="spcov" aria-hidden="true"><i></i><b>ON<br>REPEAT</b></div><div class="spm"><div class="sph">${logo("spotify","#1ED760")}<span>SPOTIFY</span></div><b>On repeat</b><ol class="sptl"><li><span>01</span>Hot Spot</li><li><span>02</span>Borderline</li><li><span>03</span>Eventually</li></ol></div><button type="button" class="spb" data-spot>▶ Play preview on Spotify</button>`],
  ["clock",1290,520,-2,`<small>LOCAL TIME · CHENNAI</small><b id="clk">--:--</b><span id="clks">probably shipping something</span>`],
  ["term xs",290,560,5,`<div class="bar"><i></i><i></i><i></i></div><pre><span class="dim">// PyXSSHunter</span>
 GET /search?q=<span class="bad">&lt;svg onload=…&gt;</span>
@@ -1332,9 +1400,13 @@ $$(".way").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.d
 
 /* ---------- music player ---------- */
 const pl=$("#player"),aud=$("#aud"),eqEl=$("#eq");eqEl.innerHTML=Array.from({length:14},(_,i)=>`<i style="--i:${i}"></i>`).join("");const eqBars=[...eqEl.children];
-const OWN=[["Paper Planes","paper-planes"],["Hostel Lights","hostel-lights"],["GST Road","gst-road"]].map(([t,f])=>({t,src:"music/"+f+".mp3",a:"Original"}));
+const OWN=[["Paper Planes","paper-planes","#ef4b32"],["Hostel Lights","hostel-lights","#2a48e0"],["GST Road","gst-road","#e0a400"]].map(([t,f,c])=>({t,src:"music/"+f+".mp3",a:"Original",c}));
 let tracks=OWN.slice(),ti=0,actx=null,anal=null,fdata=null;
-function renderList(){$("#ptracks").innerHTML=tracks.map((k,i)=>`<li><button type="button" data-i="${i}" ${i===ti?'aria-current="true"':""}>${k.t.replace(/[<>&"]/g,"")}<small>${k.a==="Original"?"MP3":"LOCAL"}</small></button></li>`).join("")}
+const fmtT=s=>!isFinite(s)||s<0?"--:--":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),esc=s=>s.replace(/[<>&"]/g,"");
+// durations for the list: read only each file's header
+OWN.forEach(k=>{const a=new Audio();a.preload="metadata";a.src=k.src;a.addEventListener("loadedmetadata",()=>{k.d=a.duration;renderList();if(tracks[ti]===k)$("#pdur").textContent=fmtT(a.duration)},{once:true})});
+function renderList(){$("#pcount").textContent=tracks.length+" TRACKS";
+ $("#ptracks").innerHTML=tracks.map((k,i)=>`<li><button type="button" data-i="${i}" style="--sc:${k.c||"#8a8794"}" ${i===ti?'aria-current="true"':""}><span class="pn">${i===ti?'<i></i><i></i><i></i>':String(i+1).padStart(2,"0")}</span><span class="psw"></span><span class="pt"><b>${esc(k.t)}</b><small>${k.a==="Original"?"VAMSI · ORIGINAL":"YOUR FILE"}</small></span><span class="pd">${fmtT(k.d)}</span></button></li>`).join("")}
 /* Spotify preview: the embed only loads once the list is opened, so the page makes no Spotify requests until then */
 const spfr=$("#spfr"),spwrap=$("#spwrap");
 function loadSpot(){if(spfr.firstChild)return;spfr.innerHTML='<iframe title="Tame Impala top tracks on Spotify" src="https://open.spotify.com/embed/artist/5INjqkS1o8h1imAzPqGZBb?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'}
@@ -1343,7 +1415,8 @@ $("#board").addEventListener("click",e=>{if(e.target.closest("[data-spot]"))open
 // clicking into the Spotify embed pauses the local track so two songs never play at once
 addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME"&&spfr.contains(a)&&!aud.paused){aud.pause();stopVis()}},0));
 renderList();
-function setTrack(i,play){ti=(i+tracks.length)%tracks.length;const k=tracks[ti];$("#ptitle").textContent=k.t;$("#pcap").textContent="NOW SPINNING · "+(k.a||"Your file").toUpperCase();renderList();if(k.src){aud.src=k.src;if(play)startAudio()}else{aud.removeAttribute("src");stopVis()}}
+function setTrack(i,play){ti=(i+tracks.length)%tracks.length;const k=tracks[ti];$("#ptitle").textContent=k.t;$("#pcap").textContent="NOW SPINNING · "+(k.a||"Your file").toUpperCase();
+ $("#part").textContent=k.a==="Original"?"Vamsi · made for this site":"From your device";pl.style.setProperty("--pc",k.c||"#ef4b32");$("#pdur").textContent=fmtT(k.d);$("#pcur").textContent="0:00";setProg(0);renderList();if(k.src){aud.src=k.src;if(play)startAudio()}else{aud.removeAttribute("src");stopVis()}}
 function startAudio(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaElementSource(aud);anal=actx.createAnalyser();anal.fftSize=64;fdata=new Uint8Array(anal.frequencyBinCount);src.connect(anal);anal.connect(actx.destination)}actx.resume()}catch(e){}aud.play().then(()=>{pl.classList.add("playing");$("#picon").innerHTML='<path d="M3 2h3v10H3zM8 2h3v10H8z"/>'}).catch(()=>{})}
 function stopVis(){pl.classList.remove("playing");$("#picon").innerHTML='<path d="M3 1.5l9 5.5-9 5.5z"/>'}
 $("#pplay").onclick=()=>{const k=tracks[ti];if(!k.src){pl.classList.add("open");$("#plistb").setAttribute("aria-expanded","true");return}if(aud.paused)startAudio();else{aud.pause();stopVis()}};
@@ -1353,8 +1426,17 @@ aud.addEventListener("ended",()=>{let j=ti;for(let k=1;k<=tracks.length;k++){con
 $("#plistb").onclick=()=>{const o=pl.classList.toggle("open");$("#plistb").setAttribute("aria-expanded",o);if(o)loadSpot()};
 $("#ptracks").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;setTrack(+b.dataset.i,true)});
 $("#pfile").addEventListener("change",e=>{const fs=[...e.target.files];if(!fs.length)return;tracks=fs.map(f=>({t:f.name.replace(/\.[^.]+$/,""),src:URL.createObjectURL(f),a:"Your file"})).concat(OWN);$("#pmsg").textContent="Playing your files, then the originals. Reload to reset the list.";setTrack(0,true)});
-aud.addEventListener("ended",()=>setTrack(ti+1,true));
-aud.addEventListener("timeupdate",()=>{$("#pfill").style.transform=`scaleX(${aud.duration?aud.currentTime/aud.duration:0})`});
+// progress: shows elapsed / total, and click or drag the bar to seek
+function setProg(f){$("#pfill").style.transform=`scaleX(${f})`;$("#pknob").style.left=(f*100).toFixed(2)+"%";$("#pbar").setAttribute("aria-valuenow",Math.round(f*100))}
+aud.addEventListener("timeupdate",()=>{if(seeking)return;const f=aud.duration?aud.currentTime/aud.duration:0;setProg(f);$("#pcur").textContent=fmtT(aud.currentTime)});
+aud.addEventListener("loadedmetadata",()=>{tracks[ti].d=aud.duration;$("#pdur").textContent=fmtT(aud.duration)});
+let seeking=false;{const bar=$("#pbar"),at=e=>{const r=bar.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width)};
+ const apply=f=>{setProg(f);if(aud.duration){aud.currentTime=f*aud.duration;$("#pcur").textContent=fmtT(aud.currentTime)}};
+ bar.addEventListener("pointerdown",e=>{e.stopPropagation();seeking=true;bar.setPointerCapture(e.pointerId);apply(at(e))});
+ bar.addEventListener("pointermove",e=>{if(seeking)apply(at(e))});
+ bar.addEventListener("pointerup",()=>seeking=false);bar.addEventListener("pointercancel",()=>seeking=false);
+ bar.addEventListener("keydown",e=>{if(!aud.duration)return;const d=e.key==="ArrowRight"?5:e.key==="ArrowLeft"?-5:0;if(!d)return;e.preventDefault();e.stopPropagation();aud.currentTime=clamp(aud.currentTime+d,0,aud.duration)})}
+pl.style.setProperty("--pc",OWN[0].c);
 function eqTick(){if(anal&&pl.classList.contains("playing")){anal.getByteFrequencyData(fdata);eqBars.forEach((b,i)=>b.style.height=Math.max(8,fdata[i+1]/255*100)+"%")}}
 
 /* ---------- status bar, dock ---------- */
