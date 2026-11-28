@@ -859,10 +859,23 @@ footer{color:rgba(245,243,236,.75)}
 .cred .hr{margin-top:auto;padding-top:8px;gap:6px}
 .cred .hr span{background:rgba(255,255,255,.75)}
 
-/* ---------- liquid glass: much less blur so the refraction reads ---------- */
-.lg{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(5px) saturate(180%) brightness(1.04);backdrop-filter:blur(5px) saturate(180%) brightness(1.04)}
+/* ---------- liquid glass, Apple-style: nearly clear, takes the colour behind it, hairline rim, no white wash ---------- */
+.lg{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.5),inset 0 -.5px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.16),0 10px 30px -12px rgba(16,16,20,.28),0 1px 3px rgba(16,16,20,.08)}
+.lg::before{padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.28))}
+.lg::after{background:radial-gradient(80% 60% at 20% -10%,rgba(255,255,255,.14),transparent 60%)}
 .lg.dk{background:linear-gradient(180deg,rgba(48,46,42,.6),rgba(21,19,15,.76))}
-.dock .lens{-webkit-backdrop-filter:blur(1.5px) saturate(220%) brightness(1.08);backdrop-filter:blur(1.5px) saturate(220%) brightness(1.08)}
+/* selected pill: a faint tint, not a grey slab */
+.dock .lens{background:linear-gradient(180deg,rgba(30,30,36,.08),rgba(30,30,36,.04));-webkit-backdrop-filter:blur(1px) saturate(180%);backdrop-filter:blur(1px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.75),inset 0 0 0 .5px rgba(255,255,255,.3),0 4px 12px -6px rgba(16,16,20,.22)}
+.dock .lens::before{background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 65%,rgba(255,255,255,.3))}
+.dock .lens::after{opacity:.3}
+.dock a:hover{background:rgba(30,30,36,.05)}
+/* over dark or coloured sections the text turns light (set from script by sampling what's behind the dock) */
+.dock.ondark{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),inset 0 -.5px 0 rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.14),0 12px 32px -12px rgba(0,0,0,.45)}
+.dock.ondark a{color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.dock.ondark a[aria-current=true]{color:#fff}
+.dock.ondark a:hover{background:rgba(255,255,255,.08)}
+.dock.ondark .lens{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),inset 0 0 0 .5px rgba(255,255,255,.2),0 4px 12px -6px rgba(0,0,0,.35)}
+.dock a{transition:color .35s,background .25s,text-shadow .35s}
 @media(prefers-reduced-motion:reduce){.hexw{animation:none}}
 </style>
 
@@ -1843,6 +1856,12 @@ safe("lens",()=>{const dock=$(".dock"),lens=dock.querySelector(".lens"),as=$$(".
  addEventListener("resize",()=>{if(cur>=0)place(cur,false)});
  if(document.fonts)document.fonts.ready.then(()=>{if(cur>=0)place(cur,false)});
  upd(false)});
+// The dock adapts like iOS glass: sample what sits behind it and switch to light text over dark or coloured sections.
+safe("tone",()=>{const dock=$(".dock");if(!dock)return;let raf=0;
+ const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const [r,g,b,a=1]=m.map(Number);return a<.5?null:(.2126*r+.7152*g+.0722*b)/255};
+ const darkAt=(x,y)=>{for(const el of document.elementsFromPoint(x,y)){if(dock.contains(el)||el.closest(".mcur,.player"))continue;let n=el;while(n&&n!==document.documentElement){const L=lum(getComputedStyle(n).backgroundColor);if(L!==null)return L<.45;n=n.parentElement}return false}return false};
+ const check=()=>{raf=0;const r=dock.getBoundingClientRect(),y=r.top+r.height/2,n=[.2,.5,.8].filter(f=>darkAt(r.left+r.width*f,y)).length;dock.classList.toggle("ondark",n>=2)};
+ addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(check)},{passive:true});addEventListener("resize",check);setTimeout(check,300)});
 // Real refraction where the browser supports SVG filters in backdrop-filter (Chromium).
 // Everywhere else the frosted fallback in CSS is used.
 safe("glass",()=>{const ua=navigator.userAgentData;const chromium=!!(ua&&ua.brands&&ua.brands.some(b=>/Chromium/.test(b.brand)));
@@ -1859,9 +1878,9 @@ safe("glass",()=>{const ua=navigator.userAgentData;const chromium=!!(ua&&ua.bran
  function build(){host.innerHTML="";items.forEach(([sel,r,bz,S])=>{const el=$(sel);if(!el)return;const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h)return;const id="lgf"+(n++);
   const ch=(sc,res)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="${res}"/>`;
   host.insertAdjacentHTML("beforeend",`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${dmap(w,h,Math.min(r,h/2),Math.min(bz,h/2.2))}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>${ch(S,"d1")}${ch(S*.9,"d2")}${ch(S*.8,"d3")}<feColorMatrix in="d1" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c1"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c2"/><feColorMatrix in="d3" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="c3"/><feBlend in="c1" in2="c2" mode="screen" result="c12"/><feBlend in="c12" in2="c3" mode="screen"/></filter>`);
-  el.dataset.lgf=`url(#${id}) blur(${sel==="#player"?2.5:.6}px) saturate(170%) brightness(1.04)`;applyF(el)})}
+  el.dataset.lgf=`url(#${id}) blur(${sel==="#player"?2.5:.6}px) saturate(160%)`;applyF(el)})}
  // the player's playlist overflows above it, which shifts the SVG filter's coordinates and smears the glass; use plain glass while it is open
- const applyF=el=>{const f=el.id==="player"&&el.classList.contains("open")?"blur(2.5px) saturate(170%) brightness(1.04)":el.dataset.lgf;if(!f)return;el.style.backdropFilter=f;el.style.webkitBackdropFilter=f};
+ const applyF=el=>{const f=el.id==="player"&&el.classList.contains("open")?"blur(2.5px) saturate(160%)":el.dataset.lgf;if(!f)return;el.style.backdropFilter=f;el.style.webkitBackdropFilter=f};
  {const pl=$("#player");if(pl)new MutationObserver(()=>applyF(pl)).observe(pl,{attributes:true,attributeFilter:["class"]})}
  let to;const rb=()=>{clearTimeout(to);to=setTimeout(build,200)};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(build,300));addEventListener("resize",rb);
