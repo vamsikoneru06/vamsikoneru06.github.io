@@ -755,9 +755,24 @@ footer{color:rgba(245,243,236,.75)}
 </style>
 <style id="v6">
 /* ===== v6 · readable name, more board cards, Spotify preview, livelier creds, clearer glass, no sideways overflow ===== */
-/* nothing may widen the page on phones (the work carousel's entrance used to push it to 488px) */
-html{overflow-x:hidden}
-#work,#creds{overflow-x:clip}
+/* nothing may widen the page on phones (the work carousel's entrance used to push it to 488px).
+   Clip the sections themselves: overflow on <html> stops position:sticky pinning in Safari. */
+#work,#creds,.tkwrap{overflow-x:clip}
+.tkwrap{position:relative;z-index:2;padding-block:14px}
+
+/* ---------- custom scrollbar: paper track, cobalt thumb, tomato on hover ---------- */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--cob);border:3px solid var(--paper);border-left-width:4px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:var(--tom)}
+::-webkit-scrollbar-thumb:active{background:var(--ink)}
+::-webkit-scrollbar-corner{background:var(--paper)}
+.player ::-webkit-scrollbar{width:8px}
+.player ::-webkit-scrollbar-track{background:transparent;border:0}
+.player ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border:2px solid #1d1b17;border-radius:4px;min-height:24px}
+.player ::-webkit-scrollbar-thumb:hover{background:#1ED760}
+/* Firefox (and anything without the WebKit pseudo-elements) */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--cob) var(--paper);scrollbar-width:thin}}
 /* project art is drawn at 380×240 with "slice" scaling: keep that ratio so narrow cards don't crop it */
 .pc .art{height:auto;aspect-ratio:380/240}
 
@@ -899,8 +914,8 @@ html{overflow-x:hidden}
   <div class="stk round" style="--r:-6deg;right:6%;bottom:14%;background:#2a48e0;border-color:#2a48e0" data-sp=".15"><b style="color:#fff;font-size:12px;text-align:center;line-height:1.3">RJY<br>→ MAA</b></div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div id="tk"></div><div id="tk2"></div></div>
-<div class="ticker alt" aria-hidden="true"><div id="tk3"></div><div id="tk4"></div></div>
+<div class="tkwrap"><div class="ticker" aria-hidden="true"><div id="tk"></div><div id="tk2"></div></div>
+<div class="ticker alt" aria-hidden="true"><div id="tk3"></div><div id="tk4"></div></div></div>
 
 <section class="sec" id="work">
   <div class="head">
