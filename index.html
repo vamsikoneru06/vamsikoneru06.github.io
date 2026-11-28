@@ -758,6 +758,10 @@ footer{color:rgba(245,243,236,.75)}
 /* nothing may widen the page on phones (the work carousel's entrance used to push it to 488px).
    Clip the sections themselves: overflow on <html> stops position:sticky pinning in Safari. */
 #work,#creds,.tkwrap{overflow-x:clip}
+/* every section locks in place; one scroll moves to the next. Mouse/trackpad: handled in script.
+   Touch screens: native snapping (class set from script). Tall sections scroll freely inside. */
+html.snapcss{scroll-snap-type:y mandatory}
+body>section{scroll-snap-align:start;scroll-snap-stop:always}
 .tkwrap{position:relative;z-index:2;padding-block:14px}
 
 /* ---------- origin: the notebook pins and the torch walks the thread (desktop) ---------- */
@@ -822,7 +826,7 @@ footer{color:rgba(245,243,236,.75)}
 .clock b{font:32px/1 var(--disp);letter-spacing:-.02em;color:var(--cob)}
 .clock span{font:700 19px/1.1 var(--hand);color:var(--tom)}
 .term.xs{width:300px}.term .dim{color:#9c9a96}
-.tag2{width:220px;background:var(--cob);color:#fff;padding:14px 16px 14px 38px;display:grid;gap:2px;border-radius:6px}
+.tag2{width:262px;background:var(--cob);color:#fff;padding:14px 16px 14px 38px;display:grid;gap:2px;border-radius:6px}
 .tag2 i{position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
 .tag2 small{font:10px var(--pix);color:var(--but)}
 .tag2 b{font:26px/1.05 var(--serif)}
@@ -932,7 +936,7 @@ footer{color:rgba(245,243,236,.75)}
     <div class="spine"></div>
     <div class="pg r">
       <div class="runner"><span>02 · CHECKLIST</span><span>KEEP SCROLLING</span></div>
-      <div class="lined">Looking for: a software engineering internship in backend, AI or security, shipping production code from week one.</div>
+      <div class="lined">Looking for: an internship in AI/ML, full-stack or security of any kind, shipping real work from week one.</div>
       <ul class="check">
         <li class="y">AWS Certified AI Practitioner <small>NOV 2026</small></li>
         <li class="y">AWS Certified Cloud Practitioner <small>OCT 2026</small></li>
@@ -1138,7 +1142,7 @@ footer{color:rgba(245,243,236,.75)}
   <div class="cin"><div class="cgrid">
     <div>
       <h2 class="big" aria-label="Say hi"><span class="gl rainbow" data-t="Say hi">Say hi</span></h2>
-      <p class="lead">Looking for a <em>software engineering internship</em> in backend, AI or security. I'm in Chennai during term and Rajahmundry otherwise.</p>
+      <p class="lead">Looking for an internship in <em>AI &amp; ML</em>, <em>full-stack</em> or <em>security</em> of any kind: appsec, red team, forensics, cloud. Chennai during term, Rajahmundry otherwise.</p>
       <div class="chips2"><span style="--cc:#ffd45c">FastAPI · Spring Boot</span><span style="--cc:#ef4b32">PyTorch · RAG</span><span style="--cc:#f5f3ec">OWASP · ZAP</span><span style="--cc:#1e1e24">React · Next.js</span></div>
     </div>
     <div class="postc rv s">
@@ -1220,13 +1224,13 @@ const CARDS=[
  ["stamp",1460,1290,8,`RAJAHMUNDRY 17.0°N<br>→ KATTANKULATHUR 12.8°N<br>AP → TN`],
  ["mini",2330,640,-5,`${twMini}<p><b>TimelineWeave</b> · disk, memory, network</p>`],
  ["mini",300,780,6,`${mgMini}<p><b>micrograd</b> · 97.7% on MNIST</p>`],
- ["note pk",160,1380,-6,`next stop: SWE internship. backend, AI or security.`],
+ ["note pk",160,1380,-6,`next stop: an internship in AI/ML, full-stack or security.`],
  ["spot",1780,895,3,`<div class="sph">${logo("spotify","#1ED760")}<span>ON REPEAT</span></div><b>Tame Impala</b><small>Let It Happen · Borderline · Eventually</small><button type="button" class="spb" data-spot>▶ Preview on Spotify</button>`],
  ["clock",1290,520,-2,`<small>LOCAL TIME · CHENNAI</small><b id="clk">--:--</b><span id="clks">probably shipping something</span>`],
  ["term xs",290,560,5,`<div class="bar"><i></i><i></i><i></i></div><pre><span class="dim">// PyXSSHunter</span>
 GET /search?q=<span class="bad">&lt;svg onload=…&gt;</span>
 <span class="ok">✓ reflected</span> · context: <span class="warn">attr</span></pre>`],
- ["tag2",1560,545,4,`<i></i><small>OPEN TO</small><b>SWE internships</b><small>backend · AI · security</small>`],
+ ["tag2",1560,545,4,`<i></i><small>OPEN TO</small><b>Internships</b><small>AI/ML · full-stack · security</small>`],
  ["hexs",560,1110,8,`<svg viewBox="0 0 200 230">${hex("hS2","#0b4d4a","#17a589","#ffd45c","AWS CERTIFIED","CLOUD","PRACTITIONER","CLF-C02")}</svg>`],
  ["gpa",1960,1330,-8,`<b>8.2</b><small>CGPA · SRMIST</small>`],
  ["mini",2260,1060,4,`<svg viewBox="0 0 216 120"><g fill="#fff" stroke="#1e1e24" stroke-width="2">${[0,1,2,3].map(i=>`<rect x="${30+i*8}" y="${78-i*20}" width="${140-i*16}" height="16" rx="3"/>`).join("")}</g><g style="font:10px Silkscreen,monospace;fill:#1e1e24">${["EMBED","GQA+ROPE","MLP","LM HEAD"].map((t,i)=>`<text x="108" y="${90-i*20}" text-anchor="middle">${t}</text>`).join("")}</g><path d="M190 96V22" stroke="#2a48e0" stroke-width="3" stroke-dasharray="4 5" class="a-flow"/><circle cx="190" cy="18" r="5" fill="#ef4b32"/></svg><p><b>Aether-16G</b> · ~250M params, random init</p>`]
@@ -1289,7 +1293,7 @@ aud.addEventListener("timeupdate",()=>{$("#pfill").style.transform=`scaleX(${aud
 function eqTick(){if(anal&&pl.classList.contains("playing")){anal.getByteFrequencyData(fdata);eqBars.forEach((b,i)=>b.style.height=Math.max(8,fdata[i+1]/255*100)+"%")}}
 
 /* ---------- status bar, dock ---------- */
-const LINES=["Third-year CSE at SRM. Ships complete systems, end to end.","Built an LLM inference engine from scratch in raw PyTorch.","AWS Certified: Cloud Practitioner and AI Practitioner.","From Rajahmundry, studying in Chennai. Scroll for the trip.","Open to SWE internships: backend, AI or security."];
+const LINES=["Third-year CSE at SRM. Ships complete systems, end to end.","Built an LLM inference engine from scratch in raw PyTorch.","AWS Certified: Cloud Practitioner and AI Practitioner.","From Rajahmundry, studying in Chennai. Scroll for the trip.","Open to internships: AI/ML, full-stack and security."];
 let li=0;const sl=$("#sline");if(!reduce)setInterval(()=>{sl.classList.add("out");setTimeout(()=>{li=(li+1)%LINES.length;sl.textContent=LINES[li];sl.classList.remove("out")},350)},4200);
 const dockA=$$(".dock a"),secIds=dockA.map(a=>a.getAttribute("href").slice(1));
 
@@ -1526,7 +1530,7 @@ const CW=6400;{seed=12;const city=$("#cCity");city.style.width=CW*.5+"px";let b=
  const tr=$("#cTraffic");tr.style.width=CW*2.2+"px";let t="";for(let x=900,i=0;x<CW*2.2;x+=700+(i%3)*260,i++)t+=`<div class="oc" style="left:${x}px">${i%3===1?BUS:AUTO}</div>`;tr.innerHTML=t}
 const signs=$$("#cMid .sign"),carEl=$("#car"),carBody=$("#carBody"),slines=$("#slines");
 // train scene
-const STOPS=[["Potheri","SRMIST, Kattankulathur","B.Tech CSE. CGPA 8.2 / 10, class of 2028."],["Scratch","Built from zero","micrograd, then Aether-16G: ~250M params from random weights."],["Inference","RedHat Assistant","My own LLM inference engine in raw PyTorch, plus offline RAG."],["Security","Scanners","ZeroDay-Radar and PyXSSHunter find real vulnerabilities."],["Forensics","Evidence","TimelineWeave and VRAMscope: disk, memory, network, GPU."],["Products","Whole apps","CognitiveVault, NearMe and VASH, API to UI."],["Cloud","AWS × 2","Cloud Practitioner (Oct 2026), AI Practitioner (Nov 2026)."],["Destination","SWE internship","Backend, AI or security. Then a career in cybersecurity."]];
+const STOPS=[["Potheri","SRMIST, Kattankulathur","B.Tech CSE. CGPA 8.2 / 10, class of 2028."],["Scratch","Built from zero","micrograd, then Aether-16G: ~250M params from random weights."],["Inference","RedHat Assistant","My own LLM inference engine in raw PyTorch, plus offline RAG."],["Security","Scanners","ZeroDay-Radar and PyXSSHunter find real vulnerabilities."],["Forensics","Evidence","TimelineWeave and VRAMscope: disk, memory, network, GPU."],["Products","Whole apps","CognitiveVault, NearMe and VASH, API to UI."],["Cloud","AWS × 2","Cloud Practitioner (Oct 2026), AI Practitioner (Nov 2026)."],["Destination","Internship","AI/ML, full-stack or security. Then a career in cybersecurity."]];
 const SHORT=STOPS.map(s=>s[0]);SHORT[SHORT.length-1]="Career";
 const NS=STOPS.length,GAP=620,START=900,worldW=START+GAP*(NS-1)+1400;
 const world=$("#world"),sky2=$("#sky2");world.style.width=worldW+"px";sky2.style.width=worldW+"px";
@@ -1862,6 +1866,34 @@ safe("tone",()=>{const dock=$(".dock");if(!dock)return;let raf=0;
  const darkAt=(x,y)=>{for(const el of document.elementsFromPoint(x,y)){if(dock.contains(el)||el.closest(".mcur,.player"))continue;let n=el;while(n&&n!==document.documentElement){const L=lum(getComputedStyle(n).backgroundColor);if(L!==null)return L<.45;n=n.parentElement}return false}return false};
  const check=()=>{raf=0;const r=dock.getBoundingClientRect(),y=r.top+r.height/2,n=[.2,.5,.8].filter(f=>darkAt(r.left+r.width*f,y)).length;dock.classList.toggle("ondark",n>=2)};
  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(check)},{passive:true});addEventListener("resize",check);setTimeout(check,300)});
+// Section lock: each section stops in place and one scroll gesture moves to the next.
+// Tall sections (pinned notebook, 3D build, journey) scroll normally inside, then stop at their edge.
+safe("sections",()=>{const root=document.documentElement;
+ if(!matchMedia("(hover:hover) and (pointer:fine)").matches){root.classList.add("snapcss");return}
+ const secs=$$("body>section"),HDR=44;
+ const geo=()=>secs.map(s=>{const top=Math.max(0,s.offsetTop-HDR),end=Math.max(top,top+s.offsetHeight-(innerHeight-HDR));return{top,end}});
+ const at=y=>{const g=geo();let i=0;g.forEach((s,k)=>{if(y>=s.top-2)i=k});return{i,g}};
+ let busy=false,lastEv=0,doneT=0,tgt=0,bt;
+ const finish=()=>{busy=false;doneT=performance.now();clearTimeout(bt)};
+ addEventListener("scrollend",()=>{if(busy&&Math.abs(scrollY-tgt)<3)finish()});
+ const go=y=>{tgt=Math.round(y);busy=true;clearTimeout(bt);bt=setTimeout(finish,1200);if(Math.abs(scrollY-tgt)<2){finish();return}window.scrollTo({top:tgt,behavior:reduce?"instant":"smooth"})};
+ // let inner scrollers (the playlist, etc.) keep their own wheel
+ const innerScroll=(el,dir)=>{for(let n=el;n&&n!==document.body&&n!==root;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==="auto"||o==="scroll")&&n.scrollHeight>n.clientHeight+1&&(dir>0?n.scrollTop+n.clientHeight<n.scrollHeight-1:n.scrollTop>0))return true}return false};
+ function step(e,dir,delta){const now=performance.now(),fresh=now-lastEv>220;lastEv=now;
+  if(busy){e.preventDefault();return}
+  const y=scrollY,{i,g}=at(y),s=g[i];
+  // inside a tall section: scroll natively, but stop exactly at its edge
+  if(dir>0&&y<s.end-2){if(y+delta>s.end){e.preventDefault();go(s.end)}return}
+  if(dir<0&&y>s.top+2){if(y+delta<s.top){e.preventDefault();go(s.top)}return}
+  e.preventDefault();
+  // at an edge: a new gesture moves one section; trackpad momentum from the last move can't skip ahead
+  if(!fresh&&now-doneT<900)return;
+  const j=i+dir;if(j<0||j>=g.length)return;go(dir>0?g[j].top:g[j].end)}
+ addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const dir=Math.sign(e.deltaY);if(!dir||innerScroll(e.target,dir))return;
+  const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;step(e,dir,d)},{passive:false});
+ addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,button,a,[contenteditable],.key,#keys"))return;
+  const k=e.key,dir=k==="ArrowDown"||k==="PageDown"||(k===" "&&!e.shiftKey)?1:k==="ArrowUp"||k==="PageUp"||(k===" "&&e.shiftKey)?-1:0;if(!dir)return;
+  lastEv=0;step(e,dir,dir*(k.startsWith("Arrow")?80:innerHeight*.9))})});
 // Real refraction where the browser supports SVG filters in backdrop-filter (Chromium).
 // Everywhere else the frosted fallback in CSS is used.
 safe("glass",()=>{const ua=navigator.userAgentData;const chromium=!!(ua&&ua.brands&&ua.brands.some(b=>/Chromium/.test(b.brand)));
