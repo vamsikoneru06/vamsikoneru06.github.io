@@ -1165,6 +1165,17 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .card{transform-origin:50% 50%;transform:perspective(1000px) translate3d(var(--bx,0px),var(--by,0px),var(--tz,0px)) rotateX(calc(var(--rx,0deg) - var(--my,0) * 8deg)) rotateY(calc(var(--ry,0deg) + var(--mx,0) * 10deg)) rotate(calc(var(--r,0deg) + var(--br,0deg))) scale(calc(var(--z,1) * var(--bs,1)))}
 .card:hover{transform:perspective(1000px) translate3d(0,-6px,70px) rotateX(calc(var(--my,0) * -8deg)) rotateY(calc(var(--mx,0) * 10deg)) rotate(calc(var(--r,0deg) * .4)) scale(calc(var(--z,1) * 1.02))}
 .card.drag{transform:perspective(1000px) translate3d(0,0,110px) rotate(0deg) scale(calc(var(--z,1) * 1.04))}
+/* the pixel padlock sits beside the name, in the space right of "VAMSI" */
+.namelock{position:absolute;right:1%;top:10%;pointer-events:auto;cursor:pointer;transform:scale(var(--lks,1));transform-origin:100% 0;animation:lockbob 2.8s ease-in-out infinite}
+.namelock .pixel{position:static;transition:scale .3s cubic-bezier(.3,1.7,.5,1);transform-origin:50% 100%}
+/* hover (or tap on phones): it pops, jiggles and the shackle springs open; it snaps shut when you leave */
+.namelock .pixel i{transition:translate .3s cubic-bezier(.3,1.8,.5,1)}
+.namelock:hover .pixel,.namelock.open .pixel{scale:1.15;animation:lockjig .55s ease-in-out}
+.namelock:hover .pixel i:nth-child(-n+27),.namelock.open .pixel i:nth-child(-n+27){translate:0 -9px}
+@keyframes lockbob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:-4deg}}
+@keyframes lockjig{0%,100%{rotate:0deg}20%{rotate:-12deg}40%{rotate:10deg}60%{rotate:-6deg}80%{rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.namelock,.namelock:hover .pixel,.namelock.open .pixel{animation:none}}
+@media(max-width:1100px){.namelock{--lks:.8}}@media(max-width:700px){.namelock{--lks:.55;right:0;top:6%}}
 /* intro blast: a quick white flash */
 .blastfx{position:absolute;inset:0;z-index:40;pointer-events:none}
 .blastfx .flash2{position:absolute;inset:0;background:#fffdf5;opacity:0}
@@ -1595,6 +1606,8 @@ function layoutBoard(){const wr=$(".wrap"),pl=$("#player"),dk=$(".dock"),br=boar
  // the rest go just off screen, so dragging the board finds them
  left.forEach(it=>{const r=fit(it,{l:40,t:40,r:2760,b:1860},grow(view,4),24);if(r){placed.push(r);it.r=r}});
  items.forEach(it=>{if(!it.r)return;it.el.style.left=Math.round(it.r.l-it.b.x0)+"px";it.el.style.top=Math.round(it.r.t-it.b.y0)+"px"})}
+{const lk=board.querySelector(".pxh");if(lk){lk.className="namelock";lk.removeAttribute("style");lk.setAttribute("aria-hidden","true");lk.dataset.cur="unlock";$(".center .name").append(lk);
+ lk.addEventListener("pointerdown",e=>e.stopPropagation());lk.addEventListener("click",()=>{if(!matchMedia("(hover:hover)").matches)lk.classList.toggle("open")})}}
 layoutBoard();if(document.fonts)document.fonts.ready.then(()=>{if(board.classList.contains("preboom"))layoutBoard()});
 {let lw=innerWidth,lt;addEventListener("resize",()=>{clearTimeout(lt);lt=setTimeout(()=>{if(Math.abs(innerWidth-lw)>40){lw=innerWidth;layoutBoard()}},250)})}
 {const clk=$("#clk"),clks=$("#clks"),fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false});
