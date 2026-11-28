@@ -797,6 +797,24 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .origin.torch.done #cpath,.origin.torch.lit #cpath{stroke:var(--cob);filter:none}
 .origin.torch.done #chead,.origin.torch.lit #chead{opacity:0;transition:opacity .5s}
 
+/* ---------- car scene road: kerbstones, edge lines and footpath tiles scroll with the lane ---------- */
+.road .asphalt{border-top:0;background:#3b3936}
+.road::after{display:none}
+.road .roadmark{position:absolute;left:0;width:6000px;will-change:transform;z-index:1;pointer-events:none}
+.road .kerb{height:14px;background:repeating-linear-gradient(90deg,#1e1e24 0 30px,#ffd45c 30px 60px);border-block:2px solid #1e1e24}
+.road .kerb.k1{bottom:226px}.road .kerb.k2{bottom:46px}
+.road .foot{bottom:0;height:46px;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(30,30,36,.22) 58px 60px),linear-gradient(#dcd6c6,#cfc8b6)}
+.road .edge{position:absolute;left:0;right:0;height:4px;background:#f5f3ec;z-index:1}
+.road .edge.e1{bottom:212px}.road .edge.e2{bottom:76px}
+.road .car{bottom:80px}
+/* ---------- train route bar: stop numbers sit flat under the dots, with a now / next line ---------- */
+.route2 .lbls{height:22px}
+.route2 .lbls span{top:8px;transform:translateX(-50%);font:10px var(--pix);color:var(--mute)}
+.route2 .lbls span.cur{color:var(--cob)}
+.route2 .rnow{display:flex;justify-content:space-between;gap:12px;margin:2px 8px 0;font:11px/1.3 var(--pix);color:var(--mute)}
+.route2 .rnow b{font-weight:400;color:var(--ink)}
+@media(max-width:820px){.route2 .rnow{margin-top:8px;font-size:10px}}
+
 /* ---------- custom scrollbar: paper track, cobalt thumb, tomato on hover ---------- */
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
@@ -819,34 +837,44 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 
 /* ---------- music player v9: small flat widget in the poster palette (cream, ink, pink, teal, purple, yellow) ---------- */
 #player,.card.spot{--cr:#fdf5dc;--pk:#e8609a;--tl:#63c2b3;--pu:#a67af4;--yl:#f4d660;--or:#f0a04a;--mu:#5d5a63}
-#player{position:absolute;right:max(3vw,16px);bottom:84px;left:auto;z-index:20;display:block;width:300px;padding:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
-#player .pmain{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
-#player .part2{width:52px;height:52px;border:2px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(-45deg,var(--pc,#e8609a) 0 5px,var(--cr) 5px 9px);display:grid;place-items:center}
-#player.playing .part2{animation:hatch 1.4s linear infinite}
-@keyframes hatch{to{background-position:12.73px 0}}
-#player .part2 b{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:700 11px/1 var(--sans);letter-spacing:-.02em}
-#player .pinfo{min-width:0}
-#player .pinfo b{display:block;max-width:none;margin:0;font:700 15px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#player .pinfo small{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 10px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-#player .pctl{display:flex;align-items:center;gap:6px}
-#player .pctl button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:none;transition:transform .12s,box-shadow .12s,background .15s}
-#player .pctl button:hover{background:var(--cr)}
-#player .pctl button:active{transform:translateY(1px)}
-#player .pctl svg{width:11px;height:11px;fill:currentColor}
-#player .pctl button.big{width:40px;height:40px;background:var(--yl);box-shadow:2px 2px 0 var(--ink)}
-#player .pctl button.big svg{width:14px;height:14px}
-#player .pctl button.big:active{transform:translate(2px,2px);box-shadow:none}
-#player .pprog{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:8px;align-items:center;margin-top:10px;font:700 10px/1 var(--sans);color:var(--mu);font-variant-numeric:tabular-nums}
+#player{position:absolute;right:max(3vw,16px);bottom:84px;left:auto;z-index:20;display:block;width:300px;padding:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* cassette shell in the track's colour, cream label sticker with two retro stripes */
+#player .cas{position:relative;padding:12px 14px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--pc,#e8609a);box-shadow:inset 0 -12px 0 rgba(30,30,36,.12);transition:background .4s}
+#player .cscrew{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cr);border:1.5px solid var(--ink)}
+#player .clab{position:relative;min-width:0;padding:6px 10px 14px 36px;border:2px solid var(--ink);border-radius:6px;background:linear-gradient(var(--or),var(--or)) 0 calc(100% - 8px)/100% 3px no-repeat,linear-gradient(var(--pk),var(--pk)) 0 calc(100% - 3px)/100% 3px no-repeat,var(--cr)}
+#player .clab b{display:block;font:700 21px/1.05 var(--hand);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .clab small{display:block;margin-top:1px;font:700 9px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .cside{position:absolute;left:8px;top:8px;width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;font:700 11px/1 var(--sans);color:var(--ink)}
+/* tape window: the reels turn while playing and the tape moves from the left reel to the right one as the song plays */
+#player .cwin{position:relative;height:40px;margin:8px 26px 0;padding:0 12px;border:2px solid var(--ink);border-radius:20px;background:#3a3633;display:flex;align-items:center;justify-content:space-between}
+#player .reel{position:relative;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--cr);border:2px solid var(--ink);animation:spin 1.8s linear infinite;animation-play-state:paused}
+#player .reel::before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-conic-gradient(var(--ink) 0 16deg,transparent 16deg 60deg)}
+#player .reel::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--cr);border:1.5px solid var(--ink)}
+#player .rl{box-shadow:0 0 0 calc((1 - var(--p,0)) * 6px + 1px) #6a4a30}
+#player .rr{box-shadow:0 0 0 calc(var(--p,0) * 6px + 1px) #6a4a30}
+#player.playing .reel{animation-play-state:running}
+#player .ctape{position:absolute;left:34px;right:34px;bottom:5px;height:3px;background:#6a4a30}
+/* tape counter + progress */
+#player .pprog{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
+#player .ctr{padding:3px 5px;border:2px solid var(--ink);border-radius:4px;background:var(--cr);font:700 10px/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
 #player .pbar{position:relative;display:block;height:10px;margin:0;border:2px solid var(--ink);border-radius:6px;background:var(--cr);overflow:hidden;cursor:pointer;touch-action:none}
 #player .pbar i{position:absolute;inset:0;width:auto;height:auto;transform-origin:0 50%;transform:scaleX(0);background:var(--pc,#e8609a)}
 #player .pbar:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#player #plistb{width:26px;height:26px;padding:0;margin:0;border:2px solid var(--ink);border-radius:6px;background:#fff;display:grid;place-items:center;position:static}
-#player #plistb svg{width:11px;height:11px;fill:var(--ink)}
-#player.open #plistb{background:var(--ink)}#player.open #plistb svg{fill:#fff}
+/* piano-key transport buttons that press in */
+#player .pkeys{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;margin-top:10px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--ink)}
+#player .pkeys button{all:unset;box-sizing:border-box;height:36px;display:grid;place-items:center;cursor:pointer;background:var(--cr);color:var(--ink);border-right:2px solid var(--ink);box-shadow:inset 0 -5px 0 rgba(30,30,36,.16);transition:box-shadow .08s,background .15s}
+#player .pkeys button:last-child{border-right:0}
+#player .pkeys button:hover{background:#fff}
+#player .pkeys button:active{box-shadow:inset 0 3px 0 rgba(30,30,36,.25)}
+#player .pkeys button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+#player .pkeys svg{width:12px;height:12px;fill:currentColor}
+#player .pkeys #pplay{background:var(--yl)}
+#player .pkeys #pplay svg{width:14px;height:14px}
+#player.playing .pkeys #pplay{background:#e3c442;box-shadow:inset 0 4px 0 rgba(30,30,36,.28)}
+#player.open .pkeys #plistb{background:var(--ink);color:#fff;box-shadow:none}
+#player.mini .cwin,#player.mini .cscrew{display:none}#player.mini .cas{padding:8px}#player.mini .clab b{font-size:18px}#player.mini .pprog{margin-top:8px}#player.mini .pkeys{margin-top:8px}#player.mini .pkeys button{height:30px}
+@media(max-width:820px){#player .cwin,#player .cscrew,#player .ctr,#player .clab small{display:none}#player{padding:8px;bottom:76px}#player .cas{padding:6px}#player .clab{padding:4px 8px 11px 32px}#player .clab b{font-size:17px}#player .cside{top:4px;width:18px;height:18px}#player .pprog{grid-template-columns:minmax(0,1fr);margin-top:5px}#player .pkeys{margin-top:5px}#player .pkeys button{height:28px}}
 /* playlist panel */
-#player .pprog button{width:26px;height:26px;padding:0;margin:0;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:none;transition:transform .12s,background .15s}
-#player .pprog button:hover{background:var(--cr)}#player .pprog button:active{transform:translateY(1px)}
-#player .pprog button svg{width:10px;height:10px;fill:currentColor}
 #player .plist{position:absolute;right:-2px;left:auto;bottom:calc(100% + 12px);width:300px;padding:10px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);overflow:auto;overscroll-behavior:contain}
 #player:not(.open) .plist{display:none}#player.open .plist{display:block}
 #player .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;margin:0 0 10px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
@@ -1028,12 +1056,13 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
     </div>
   </div>
   <div class="player" id="player" data-cur="play">
-    <div class="pmain">
-      <div class="part2" aria-hidden="true"><b id="pini">PP</b></div>
-      <div class="pinfo"><b id="ptitle">Paper Planes</b><small id="part">Vamsi · Original</small></div>
-      <div class="pctl"><button type="button" class="big" id="pplay" aria-label="Play"><svg viewBox="0 0 14 14" id="picon"><path d="M3.5 1.5l9 5.5-9 5.5z"/></svg></button></div>
+    <div class="cas">
+      <div class="clab"><span class="cside" id="pini">A</span><b id="ptitle">Paper Planes</b><small id="part">Vamsi · Original</small></div>
+      <div class="cwin" aria-hidden="true"><i class="reel rl"></i><i class="ctape"></i><i class="reel rr"></i></div>
+      <i class="cscrew" style="left:5px;top:5px"></i><i class="cscrew" style="right:5px;top:5px"></i><i class="cscrew" style="left:5px;bottom:5px"></i><i class="cscrew" style="right:5px;bottom:5px"></i>
     </div>
-    <div class="pprog"><button type="button" id="pprev" aria-label="Previous track"><svg viewBox="0 0 14 14"><path d="M3 2h2v10H3zM12 2v10L5 7z"/></svg></button><span id="pcur">0:00</span><div class="pbar" id="pbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="pfill"></i></div><span id="pdur">--:--</span><button type="button" id="pnext" aria-label="Next track"><svg viewBox="0 0 14 14"><path d="M9 2h2v10H9zM2 2v10l7-5z"/></svg></button><button type="button" id="plistb" aria-label="Playlist" aria-expanded="false"><svg viewBox="0 0 14 14"><path d="M1 3h12v1.6H1zM1 6.2h12v1.6H1zM1 9.4h8V11H1z"/></svg></button></div>
+    <div class="pprog"><span class="ctr" id="pcur">0:00</span><div class="pbar" id="pbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="pfill"></i></div><span class="ctr" id="pdur">--:--</span></div>
+    <div class="pkeys"><button type="button" id="pprev" aria-label="Previous track"><svg viewBox="0 0 14 14"><path d="M3 2h2v10H3zM12 2v10L5 7z"/></svg></button><button type="button" class="big" id="pplay" aria-label="Play"><svg viewBox="0 0 14 14" id="picon"><path d="M3.5 1.5l9 5.5-9 5.5z"/></svg></button><button type="button" id="pnext" aria-label="Next track"><svg viewBox="0 0 14 14"><path d="M9 2h2v10H9zM2 2v10l7-5z"/></svg></button><button type="button" id="plistb" aria-label="Playlist" aria-expanded="false"><svg viewBox="0 0 14 14"><path d="M1 3h12v1.6H1zM1 6.2h12v1.6H1zM1 9.4h8V11H1z"/></svg></button></div>
     <div class="plist" id="plist">
       <div class="ptabs" role="tablist"><button type="button" role="tab" data-tab="mine" aria-selected="true">Originals</button><button type="button" role="tab" data-tab="spot" aria-selected="false">Spotify previews</button></div>
       <div class="ppane" data-pane="mine"><p id="pmsg">Psych-synth loops made for this site.</p><ol id="ptracks"></ol>
@@ -1224,25 +1253,33 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
       <div class="layer" id="cSky" style="top:12%"></div>
       <div class="layer" id="cCity" style="bottom:230px;height:260px"></div>
       <div class="layer" id="cMid" style="bottom:0;height:100%"></div>
-      <div class="asphalt"></div><div class="lane" id="lane"></div>
+      <div class="asphalt"></div><div class="edge e1"></div><div class="edge e2"></div><div class="lane" id="lane"></div><div class="roadmark kerb k1"></div><div class="roadmark kerb k2"></div><div class="roadmark foot"></div>
       <div class="layer" id="cTraffic" style="bottom:0;height:100%"></div>
-      <div class="car" id="car"><div class="slines" id="slines" aria-hidden="true"><i></i><i></i><i></i></div><svg viewBox="0 0 300 128" aria-hidden="true">
-        <defs><linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#fff6c9" stop-opacity=".8"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></linearGradient></defs>
-        <path d="M284 80 440 56V114Z" fill="url(#beamg)"/>
+      <div class="car" id="car"><div class="slines" id="slines" aria-hidden="true"><i></i><i></i><i></i></div><svg viewBox="0 0 300 130" aria-hidden="true">
+        <defs><linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#fff6c9" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></linearGradient><clipPath id="cbody"><path d="M20 92C18 82 22 74 32 72L60 68C70 66 84 64 94 62C104 44 116 36 150 36C182 36 196 44 208 62L256 66C276 68 286 74 288 84L288 96C288 100 285 102 281 102L22 102C19 102 18 100 18 97Z"/></clipPath></defs>
+        <ellipse cx="154" cy="126" rx="130" ry="4" fill="#1e1e24" opacity=".2"/>
+        <path d="M288 78 440 56V112Z" fill="url(#beamg)"/>
         <g id="carBody">
-          <path d="M20 92C18 82 22 74 34 72L80 66C94 48 110 38 134 36H180C200 36 214 44 230 62L264 68C280 71 288 78 288 88V96C288 99 286 101 283 101H26C22 101 20 98 20 94Z" fill="#ffd45c" stroke="#1e1e24" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M102 64C110 52 120 45 136 44H152V64Z" fill="#2a48e0" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M160 44H178C192 44 202 50 214 64H160Z" fill="#2a48e0" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M120 60 131 49M170 60 181 49" stroke="#f5f3ec" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-          <path d="M156 66V98M100 66C97 76 97 88 99 98" stroke="#1e1e24" stroke-width="1.8" fill="none" opacity=".7"/>
-          <rect x="134" y="72" width="13" height="3.5" rx="1.75" fill="#1e1e24"/><rect x="190" y="72" width="13" height="3.5" rx="1.75" fill="#1e1e24"/>
-          <path d="M28 86H284" stroke="#1e1e24" stroke-width="1.5" opacity=".3"/>
-          <path d="M215 61 223 55C226 53 228 57 226 59L219 64Z" fill="#ffd45c" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M266 74 284 78C286.5 78.6 286.5 82 284 82L264 80Z" fill="#fffbe6" stroke="#1e1e24" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M21 77 31 75V84L21 86Z" fill="#ef4b32" stroke="#1e1e24" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M50 100A28 28 0 0 1 106 100ZM204 100A28 28 0 0 1 260 100Z" fill="#1e1e24"/>
+          <rect x="140" y="33" width="4" height="4" fill="#1e1e24"/><rect x="158" y="33" width="4" height="4" fill="#1e1e24"/>
+          <rect x="134" y="23" width="34" height="11" rx="3" fill="#1e1e24"/><text x="151" y="31.5" text-anchor="middle" style="font:7.5px 'Archivo Black',Arial Black,sans-serif;fill:#ffd45c;letter-spacing:.5px">TAXI</text>
+          <path d="M20 92C18 82 22 74 32 72L60 68C70 66 84 64 94 62C104 44 116 36 150 36C182 36 196 44 208 62L256 66C276 68 286 74 288 84L288 96C288 100 285 102 281 102L22 102C19 102 18 100 18 97Z" fill="#ffd45c"/>
+          <rect x="0" y="86" width="300" height="20" fill="#1e1e24" clip-path="url(#cbody)"/>
+          <path d="M100 62C108 48 118 42 146 42V62Z" fill="#cfe0ff" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M154 62V42C178 42 190 48 200 62Z" fill="#cfe0ff" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M112 58 124 46M164 58 174 47" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <path d="M24 84H286" stroke="#1e1e24" stroke-width="5"/><path d="M24 84H286" stroke="#e8e6e0" stroke-width="2.5"/>
+          <path d="M150 64V100M96 66C94 80 94 92 96 100M206 66C208 80 208 92 206 100" stroke="#1e1e24" stroke-width="1.8" fill="none" opacity=".75"/>
+          <rect x="126" y="70" width="12" height="3.5" rx="1.75" fill="#1e1e24"/><rect x="170" y="70" width="12" height="3.5" rx="1.75" fill="#1e1e24"/>
+          <path d="M204 60l7-5v6z" fill="#1e1e24"/>
+          <rect x="18" y="74" width="6" height="9" rx="1" fill="#ef4b32" stroke="#1e1e24" stroke-width="1.5"/>
+          <circle cx="281" cy="77" r="6.5" fill="#fffbe6" stroke="#1e1e24" stroke-width="2"/><circle cx="281" cy="77" r="2.5" fill="#ffd45c"/>
+          <rect x="284" y="87" width="6" height="9" rx="1" fill="#e8e6e0" stroke="#1e1e24" stroke-width="1.5"/>
+          <path d="M20 92C18 82 22 74 32 72L60 68C70 66 84 64 94 62C104 44 116 36 150 36C182 36 196 44 208 62L256 66C276 68 286 74 288 84L288 96C288 100 285 102 281 102L22 102C19 102 18 100 18 97Z" fill="none" stroke="#1e1e24" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="268" y="96" width="28" height="7" rx="3.5" fill="#e8e6e0" stroke="#1e1e24" stroke-width="2"/>
+          <rect x="8" y="94" width="26" height="7" rx="3.5" fill="#e8e6e0" stroke="#1e1e24" stroke-width="2"/>
+          <path d="M54 102A26 26 0 0 1 106 102ZM204 102A26 26 0 0 1 256 102Z" fill="#1e1e24"/>
         </g>
-        <g class="wheel" id="w1"><circle cx="78" cy="102" r="22" fill="#1e1e24"/><circle cx="78" cy="102" r="13.2" fill="#dcd9cf"/><g stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"><path d="M78 102L90.8 102.0"/><path d="M78 102L81.9 114.1"/><path d="M78 102L67.7 109.5"/><path d="M78 102L67.7 94.5"/><path d="M78 102L81.9 89.9"/></g><circle cx="78" cy="102" r="4" fill="#1e1e24"/></g><g class="wheel" id="w2"><circle cx="232" cy="102" r="22" fill="#1e1e24"/><circle cx="232" cy="102" r="13.2" fill="#dcd9cf"/><g stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"><path d="M232 102L244.8 102.0"/><path d="M232 102L235.9 114.1"/><path d="M232 102L221.7 109.5"/><path d="M232 102L221.7 94.5"/><path d="M232 102L235.9 89.9"/></g><circle cx="232" cy="102" r="4" fill="#1e1e24"/></g>
+        <g class="wheel" id="w1"><circle cx="78" cy="104" r="21" fill="#1e1e24"/><circle cx="78" cy="104" r="15.5" fill="#f5f3ec"/><circle cx="78" cy="104" r="11.5" fill="#d6d3cb" stroke="#1e1e24" stroke-width="2"/><g stroke="#1e1e24" stroke-width="2" stroke-linecap="round"><path d="M81.2 104.0L88.0 104.0"/><path d="M79.6 106.8L83.0 112.7"/><path d="M76.4 106.8L73.0 112.7"/><path d="M74.8 104.0L68.0 104.0"/><path d="M76.4 101.2L73.0 95.3"/><path d="M79.6 101.2L83.0 95.3"/></g><circle cx="78" cy="104" r="3.6" fill="#1e1e24"/></g><g class="wheel" id="w2"><circle cx="230" cy="104" r="21" fill="#1e1e24"/><circle cx="230" cy="104" r="15.5" fill="#f5f3ec"/><circle cx="230" cy="104" r="11.5" fill="#d6d3cb" stroke="#1e1e24" stroke-width="2"/><g stroke="#1e1e24" stroke-width="2" stroke-linecap="round"><path d="M233.2 104.0L240.0 104.0"/><path d="M231.6 106.8L235.0 112.7"/><path d="M228.4 106.8L225.0 112.7"/><path d="M226.8 104.0L220.0 104.0"/><path d="M228.4 101.2L225.0 95.3"/><path d="M231.6 101.2L235.0 95.3"/></g><circle cx="230" cy="104" r="3.6" fill="#1e1e24"/></g>
       </svg></div>
       <div class="hud" id="hudCar"><div class="k"><span>MAA → SRM · GST ROAD</span><span>ILLUSTRATIVE</span></div>
         <div class="rd"><div><small>DISTANCE</small><b id="cd">0 km</b></div><div><small>PASSING</small><b id="cp" style="font-size:13px">Airport</b></div><div><small>SPEED</small><b id="cs">0</b></div></div>
@@ -1255,7 +1292,7 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
       <div class="sun" aria-hidden="true"></div><div class="sky2" id="sky2" aria-hidden="true"></div>
       <div class="world" id="world"><div class="hills"><svg id="hills" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="gnd"></div><svg class="cat" id="cat" aria-hidden="true"></svg><div class="rail"></div><div id="stations"></div></div>
       <div class="train" id="train" aria-hidden="true"></div>
-      <div class="route2" id="route2" aria-hidden="true"><div class="ln"><div class="fill" id="rfill"></div></div><div class="lbls" id="rlbls"></div></div>
+      <div class="route2" id="route2" aria-hidden="true"><div class="ln"><div class="fill" id="rfill"></div></div><div class="lbls" id="rlbls"></div><div class="rnow" id="rnow"></div></div>
       <div class="led" aria-hidden="true"><div id="ledtxt"></div></div>
     </div>
     <div class="iris" id="iris2" style="z-index:3" aria-hidden="true"></div>
@@ -1432,7 +1469,6 @@ const ACOL=a=>/^Tame Impala/.test(a)?"#63c2b3":/^The Weeknd/.test(a)?"#a67af4":"
 const PREV=PICKS.map(([t,a,id,h])=>({t,a,sp:id,pv:true,d:30,c:ACOL(a),src:"https://p.scdn.co/mp3-preview/"+h}));
 let tracks=OWN.concat(PREV),ti=0;
 const fmtT=s=>!isFinite(s)||s<0?"--:--":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),esc=s=>s.replace(/[<>&"]/g,"");
-const ini=t=>t.split(/\s+/).filter(Boolean).map(w=>w[0]).join("").replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase()||"VK";
 const sub=k=>k.pv?k.a.split(",")[0]+" · Preview":k.a==="Original"?"Vamsi · Original":"Your file";
 const row=(k,i,n)=>`<li><button type="button" data-i="${i}" style="--sc:${k.c}" ${i===ti?'aria-current="true"':""}><span class="pn">${i===ti?'<i></i><i></i><i></i>':String(n).padStart(2,"0")}</span><span class="pt"><b>${esc(k.t)}</b><small>${esc(k.pv?k.a:sub(k))}</small></span><span class="pd">${fmtT(k.d)}</span></button></li>`;
 // durations for the originals: read only each file's header
@@ -1442,7 +1478,7 @@ const CHIPS=[["all","All"],["Tame Impala","Tame Impala"],["The Weeknd","The Week
 const inChip=k=>pickA==="all"||(pickA==="more"?!/^(Tame Impala|The Weeknd)/.test(k.a):k.a.startsWith(pickA));
 function renderPicks(){$("#pchips").innerHTML=CHIPS.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${pickA===k}">${l}</button>`).join("");
  let n=0;$("#spicks").innerHTML=tracks.map((k,i)=>k.pv?(n++,inChip(k)?row(k,i,n):""):"").join("")}
-function setProg(f){$("#pfill").style.transform=`scaleX(${f})`;$("#pbar").setAttribute("aria-valuenow",Math.round(f*100))}
+function setProg(f){$("#pfill").style.transform=`scaleX(${f})`;pl.style.setProperty("--p",f.toFixed(3));$("#pbar").setAttribute("aria-valuenow",Math.round(f*100))}
 function showTab(t){$$(".ptabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));$$(".ppane").forEach(p=>p.hidden=p.dataset.pane!==t)}
 $(".ptabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)});
 $("#pchips").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;pickA=b.dataset.a;renderPicks()});
@@ -1454,7 +1490,7 @@ addEventListener("resize",()=>{if(pl.classList.contains("open"))fitList()});
 function openSpot(){fitList();pl.classList.add("open");$("#plistb").setAttribute("aria-expanded","true");showTab("spot");setTrack(OWN.length,true)}
 $("#board").addEventListener("click",e=>{if(e.target.closest("[data-spot]"))openSpot()});
 function setTrack(i,play){ti=(i+tracks.length)%tracks.length;const k=tracks[ti];$("#ptitle").textContent=k.t;$("#part").textContent=sub(k);
- pl.style.setProperty("--pc",k.c);$("#pini").textContent=ini(k.t);$("#pdur").textContent=fmtT(k.d);$("#pcur").textContent="0:00";setProg(0);
+ pl.style.setProperty("--pc",k.c);$("#pini").textContent=k.pv?"B":"A";$("#pdur").textContent=fmtT(k.d);$("#pcur").textContent="0:00";setProg(0);
  if(k.sp)$("#spopen").href=`https://open.spotify.com/track/${k.sp}`;renderList();aud.src=k.src;if(play)startAudio();else stopVis()}
 function startAudio(){aud.play().then(()=>{pl.classList.add("playing");$("#picon").innerHTML='<path d="M3 2h3v10H3zM8 2h3v10H8z"/>';renderList()}).catch(()=>{})}
 function stopVis(){pl.classList.remove("playing");$("#picon").innerHTML='<path d="M3.5 1.5l9 5.5-9 5.5z"/>'}
@@ -1474,7 +1510,10 @@ let seeking=false;{const bar=$("#pbar"),at=e=>{const r=bar.getBoundingClientRect
  bar.addEventListener("pointermove",e=>{if(seeking)apply(at(e))});
  bar.addEventListener("pointerup",()=>seeking=false);bar.addEventListener("pointercancel",()=>seeking=false);
  bar.addEventListener("keydown",e=>{if(!aud.duration)return;const d=e.key==="ArrowRight"?5:e.key==="ArrowLeft"?-5:0;if(!d)return;e.preventDefault();e.stopPropagation();aud.currentTime=clamp(aud.currentTime+d,0,aud.duration);setProg(aud.currentTime/aud.duration)})}
-pl.style.setProperty("--pc",OWN[0].c);$("#pini").textContent=ini(OWN[0].t);renderList();
+pl.style.setProperty("--pc",OWN[0].c);renderList();
+// the full deck needs room: switch to the compact deck when it would cover the home-page arrows
+function fitDeck(){pl.classList.remove("mini");const w=document.querySelector(".center .ways");if(!w)return;const a=pl.getBoundingClientRect(),b=w.getBoundingClientRect();if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)pl.classList.add("mini")}
+fitDeck();addEventListener("load",fitDeck);if(document.fonts)document.fonts.ready.then(fitDeck);{let ft;addEventListener("resize",()=>{clearTimeout(ft);ft=setTimeout(fitDeck,150)})}
 // called every frame by the main loop: keeps the progress bar smooth while playing
 function eqTick(){if(!seeking&&!aud.paused&&aud.duration)setProg(aud.currentTime/aud.duration)}
 
@@ -1715,6 +1754,7 @@ const plane=$("#plane"),pbob=plane.querySelector(".bob"),gear=$("#gear"),noon=$(
 const CW=6400;{seed=12;const city=$("#cCity");city.style.width=CW*.5+"px";let b="";for(let x=0;x<CW*.5;x+=40+rnd()*50){const h=60+rnd()*170,c=["#e6e4e0","#d5d3cf","#eeece8","#dad8d4"][Math.floor(rnd()*4)];b+=`<rect x="${x.toFixed(0)}" y="${(260-h).toFixed(0)}" width="${(30+rnd()*40).toFixed(0)}" height="${h.toFixed(0)}" fill="${c}"/>`}city.innerHTML=`<svg width="${CW*.5}" height="260" viewBox="0 0 ${CW*.5} 260" aria-hidden="true">${b}</svg>`;
  const sk=$("#cSky");sk.style.width=CW*.3+"px";sk.innerHTML=Array.from({length:8},(_,i)=>`<div class="cl" style="left:${i*260+rnd()*80}px;top:${rnd()*60}px;width:${100+rnd()*80}px"></div>`).join("");
  const mid=$("#cMid");mid.style.width=CW+"px";let m="";for(let x=200;x<CW-600;x+=170+rnd()*120)m+=`<svg style="position:absolute;left:${x.toFixed(0)}px;bottom:230px" width="70" height="${(140+rnd()*60).toFixed(0)}" viewBox="0 0 70 200" preserveAspectRatio="xMidYMax meet"><path d="M35 200C34 140 38 90 36 60" stroke="#8a6c4e" stroke-width="6" fill="none"/><path d="M36 60c-20-10-30 0-34 10M36 60c20-12 30-4 34 6M36 60c-10-18-24-22-30-20M36 60c8-20 22-22 30-18M36 60c0-18-4-30 0-36" stroke="#2e9e6a" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`;
+ for(let x=280;x<CW-700;x+=640)m+=`<svg class="lamp" style="position:absolute;left:${x}px;bottom:240px" width="40" height="180" viewBox="0 0 40 200" aria-hidden="true"><rect x="4" y="186" width="14" height="14" fill="#1e1e24"/><rect x="9" y="40" width="4" height="150" fill="#1e1e24"/><path d="M11 44C11 24 24 18 30 27" stroke="#1e1e24" stroke-width="4" fill="none"/><rect x="20" y="25" width="18" height="5" fill="#1e1e24"/><path d="M22 30h14l-3 15h-8z" fill="#ffd45c" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
  ROAD.forEach((n,i)=>{m+=`<div class="sign" style="left:${600+i*640}px"><div class="pl"></div><div class="bd"><small>GST ROAD · NH 32</small>${n}</div></div>`});
  m+=`<svg class="gate" style="left:${CW-760}px" viewBox="0 0 420 270" aria-hidden="true"><rect x="20" y="60" width="40" height="210" fill="#2a48e0" stroke="#1e1e24" stroke-width="3"/><rect x="360" y="60" width="40" height="210" fill="#2a48e0" stroke="#1e1e24" stroke-width="3"/><rect x="0" y="20" width="420" height="60" fill="#f5f3ec" stroke="#1e1e24" stroke-width="3"/><text x="210" y="58" text-anchor="middle" style="font:22px Archivo Black,sans-serif;fill:#2a48e0">SRMIST · KATTANKULATHUR</text><path d="M60 120h300" stroke="#ffd45c" stroke-width="8"/></svg>`;
  mid.innerHTML=m;
@@ -1722,7 +1762,7 @@ const CW=6400;{seed=12;const city=$("#cCity");city.style.width=CW*.5+"px";let b=
  const AUTO=`<svg class="veh" viewBox="0 0 120 92" style="width:96px"><path d="M30 8H100C106 8 110 12 110 18V32H24V18C24 12 26 8 30 8Z" fill="#1e1e24"/><path d="M14 62C14 48 20 38 32 36L40 32V58H110V72C110 76 108 78 104 78H18C15 78 14 76 14 72Z" fill="#ffd45c" stroke="#1e1e24" stroke-width="3" stroke-linejoin="round"/><path d="M24 36 40 32V56L20 58Z" fill="#dad8d4" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/><rect x="62" y="34" width="44" height="24" fill="#312f2b"/><path d="M40 32V78" stroke="#1e1e24" stroke-width="2.5"/><circle cx="15" cy="60" r="4" fill="#fffbe6" stroke="#1e1e24" stroke-width="2"/><circle cx="26" cy="80" r="9" fill="#1e1e24"/><circle cx="96" cy="80" r="9" fill="#1e1e24"/><circle cx="26" cy="80" r="3" fill="#dcd9cf"/><circle cx="96" cy="80" r="3" fill="#dcd9cf"/></svg>`;
  const BUS=`<svg class="veh" viewBox="0 0 264 112" style="width:220px"><rect x="4" y="8" width="254" height="84" rx="8" fill="#ef4b32" stroke="#1e1e24" stroke-width="3"/><rect x="10" y="14" width="64" height="12" fill="#1e1e24"/><text x="16" y="24" style="font:10px Silkscreen,monospace;fill:#ffb238">21G TAMBARAM</text><rect x="10" y="30" width="26" height="40" rx="3" fill="#dad8d4" stroke="#1e1e24" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<rect x="${70+i*30}" y="30" width="24" height="24" rx="3" fill="#dad8d4" stroke="#1e1e24" stroke-width="2"/>`).join("")}<rect x="42" y="30" width="20" height="56" fill="#f5f3ec" stroke="#1e1e24" stroke-width="2"/><path d="M4 66H258" stroke="#f5f3ec" stroke-width="5"/><circle cx="56" cy="94" r="13" fill="#1e1e24"/><circle cx="210" cy="94" r="13" fill="#1e1e24"/><circle cx="56" cy="94" r="4.5" fill="#dcd9cf"/><circle cx="210" cy="94" r="4.5" fill="#dcd9cf"/></svg>`;
  const tr=$("#cTraffic");tr.style.width=CW*2.2+"px";let t="";for(let x=900,i=0;x<CW*2.2;x+=700+(i%3)*260,i++)t+=`<div class="oc" style="left:${x}px">${i%3===1?BUS:AUTO}</div>`;tr.innerHTML=t}
-const signs=$$("#cMid .sign"),carEl=$("#car"),carBody=$("#carBody"),slines=$("#slines");
+const signs=$$("#cMid .sign"),carEl=$("#car"),carBody=$("#carBody"),slines=$("#slines"),roadMarks=[$("#lane"),...$$("#scCar .roadmark")];let carLag=0,carBounce=0,carBv=0,lastExh=0;
 // train scene
 const STOPS=[["Potheri","SRMIST, Kattankulathur","B.Tech CSE. CGPA 8.2 / 10, class of 2028."],["Scratch","Built from zero","micrograd, then Aether-16G: ~250M params from random weights."],["Inference","RedHat Assistant","My own LLM inference engine in raw PyTorch, plus offline RAG."],["Security","Scanners","ZeroDay-Radar and PyXSSHunter find real vulnerabilities."],["Forensics","Evidence","TimelineWeave and VRAMscope: disk, memory, network, GPU."],["Products","Whole apps","CognitiveVault, NearMe and VASH, API to UI."],["Cloud","AWS × 2","Cloud Practitioner (Oct 2026), AI Practitioner (Nov 2026)."],["Destination","Internship","AI/ML, full-stack or security. Then a career in cybersecurity."]];
 const SHORT=STOPS.map(s=>s[0]);SHORT[SHORT.length-1]="Career";
@@ -1736,7 +1776,8 @@ $("#stations").innerHTML=STOPS.map(([k,t,d],i)=>`<div class="st${i===NS-1?" dest
  world.insertAdjacentHTML("beforeend",`<svg style="position:absolute;bottom:136px;left:${dx}px;width:360px;height:200px" viewBox="0 0 360 200" aria-hidden="true">${city}</svg>`)}
 // Chennai suburban EMU: two trailers + a motor coach with the cab and pantograph
 {const P="#f5f3ec",I="#1e1e24",C="#2a48e0",T="#ef4b32",G="#cfdcff";let s="";
- const bogie=x=>`<rect x="${x-32}" y="156" width="64" height="8" rx="3" fill="#3f3c46"/>`+[x-19,x+19].map(w=>`<g class="wheel"><circle cx="${w}" cy="167" r="9.5" fill="${I}"/><circle cx="${w}" cy="167" r="3.5" fill="#dcd9cf"/><path d="M${w-6} 167H${w+6}M${w} 161V173" stroke="#dcd9cf" stroke-width="1.6"/></g>`).join("");
+ const spk=w=>[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return `<path d="M${(w+2.8*Math.cos(r)).toFixed(1)} ${(167+2.8*Math.sin(r)).toFixed(1)}L${(w+6.6*Math.cos(r)).toFixed(1)} ${(167+6.6*Math.sin(r)).toFixed(1)}"/>`}).join("");
+ const bogie=x=>`<rect x="${x-38}" y="151" width="76" height="10" rx="3" fill="#3f3c46" stroke="${I}" stroke-width="1.5"/><path d="M${x-8} 152.5l3 7 3-7 3 7 3-7 3 7" stroke="#dcd9cf" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`+[x-22,x+22].map(w=>`<g class="wheel"><circle cx="${w}" cy="167" r="11.5" fill="${I}"/><circle cx="${w}" cy="167" r="9" fill="#77747d"/><circle cx="${w}" cy="167" r="7.2" fill="#3f3c46"/><g stroke="#cfccc4" stroke-width="1.7" stroke-linecap="round">${spk(w)}</g><circle cx="${w}" cy="167" r="2.8" fill="#dcd9cf" stroke="${I}" stroke-width="1.2"/></g>`).join("");
  const door=(x,id)=>`<rect x="${x}" y="60" width="40" height="88" fill="#2d2b27"/><g class="dl" data-c="${id}"><rect x="${x}" y="60" width="20" height="88" fill="${P}" stroke="${I}" stroke-width="2"/><rect x="${x+4}" y="68" width="12" height="24" rx="2" fill="${G}" stroke="${I}" stroke-width="1.4"/></g><g class="dr" data-c="${id}"><rect x="${x+20}" y="60" width="20" height="88" fill="${P}" stroke="${I}" stroke-width="2"/><rect x="${x+24}" y="68" width="12" height="24" rx="2" fill="${G}" stroke="${I}" stroke-width="1.4"/></g><path d="M${x} 150H${x+40}" stroke="#ffd45c" stroke-width="3"/>`;
  for(let k=0;k<3;k++){const ox=k*308,cab=k===2,bw=cab?262:300,doors=cab?[ox+46,ox+190]:[ox+62,ox+206];
   s+=`<g class="coach">`;
@@ -1745,18 +1786,18 @@ $("#stations").innerHTML=STOPS.map(([k,t,d],i)=>`<div class="st${i===NS-1?" dest
   s+=`<rect x="${ox+3}" y="62" width="${bw-4}" height="34" fill="${C}"/><rect x="${ox+3}" y="124" width="${bw-4}" height="6" fill="${T}"/>`;
   for(let wx=ox+14;wx<ox+bw-26;wx+=32){if(doors.some(d=>wx+24>d-4&&wx<d+44))continue;s+=`<rect x="${wx}" y="66" width="24" height="26" rx="4" fill="${G}" stroke="${I}" stroke-width="1.6"/>`}
   doors.forEach((d,j)=>s+=door(d,k*2+j));
-  if(cab){s+=`<path d="M${ox+266} 58H${ox+281}C${ox+291} 60 ${ox+296} 68 ${ox+298} 82L${ox+299} 98H${ox+266}Z" fill="${I}"/><path d="M${ox+274} 64 ${ox+268} 84" stroke="${P}" stroke-width="2.5" opacity=".45"/><circle cx="${ox+298}" cy="114" r="5.5" fill="#ffd45c" stroke="${I}" stroke-width="2"/><rect x="${ox+288}" y="132" width="10" height="6" fill="${T}" stroke="${I}" stroke-width="1.5"/><path d="M${ox+262} 150H${ox+302}L${ox+312} 160H${ox+262}Z" fill="${I}"/><text x="${ox+150}" y="116" text-anchor="middle" style="font:10px Silkscreen,monospace;fill:${I}">VAMSS EMU 06</text>`;
+  if(cab){s+=`<path d="M${ox+266} 58H${ox+281}C${ox+291} 60 ${ox+296} 68 ${ox+298} 82L${ox+299} 98H${ox+266}Z" fill="${I}"/><path d="M${ox+274} 64 ${ox+268} 84" stroke="${P}" stroke-width="2.5" opacity=".45"/><circle cx="${ox+298}" cy="114" r="5.5" fill="#ffd45c" stroke="${I}" stroke-width="2"/><rect x="${ox+288}" y="132" width="10" height="6" fill="${T}" stroke="${I}" stroke-width="1.5"/><path d="M${ox+262} 150H${ox+302}L${ox+312} 160H${ox+262}Z" fill="${I}"/><text x="${ox+138}" y="116" text-anchor="middle" style="font:10px Silkscreen,monospace;fill:${I}">VAMSS EMU 06</text>`;
    s+=`<rect x="${ox+120}" y="34" width="44" height="6" fill="${I}"/><path d="M${ox+128} 36 ${ox+170} 18 ${ox+142} 4" fill="none" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><rect id="panto" x="${ox+126}" y="1" width="32" height="4" rx="1" fill="${I}"/>`}
   else s+=`<rect x="${ox+40}" y="32" width="36" height="8" fill="#3f3c46"/><rect x="${ox+220}" y="32" width="36" height="8" fill="#3f3c46"/>`;
   s+=`<rect x="${ox+10}" y="150" width="${cab?250:280}" height="7" fill="${I}"/><rect x="${ox+112}" y="150" width="76" height="13" fill="#3f3c46"/>`+bogie(ox+56)+bogie(ox+(cab?222:244));
   if(k<2)s+=`<rect x="${ox+300}" y="62" width="8" height="78" fill="#3f3c46"/><rect x="${ox+298}" y="144" width="12" height="6" fill="${I}"/>`;
   s+=`</g>`}
  $("#train").innerHTML=`<svg viewBox="0 0 930 180">${s}</svg>`}
-$("#rlbls").innerHTML=SHORT.map((t,i)=>`<span style="left:${i/(NS-1)*100}%">${t}</span>`).join("");
+$("#rlbls").innerHTML=SHORT.map((t,i)=>`<span style="left:${i/(NS-1)*100}%">${String(i+1).padStart(2,"0")}</span>`).join("");
 $("#route2 .ln").insertAdjacentHTML("beforeend",SHORT.map((t,i)=>`<i class="sd" style="left:${i/(NS-1)*100}%"></i>`).join(""));
 const train=$("#train"),wheels=$$("#train .wheel"),coaches=$$("#train .coach"),dls=$$("#train .dl"),drs=$$("#train .dr"),stEls=$$(".st"),panto=$("#panto"),cat=$("#cat");
 let curStop=-1,lastOff=null,lastPos=0,lastSpark=0,stopX=0,TR=0,lastF=0,lastC=0;
-function routeAt(i){$$("#route2 .sd").forEach((d,j)=>{d.classList.toggle("done",j<i);d.classList.toggle("cur",j===i)});$$("#rlbls span").forEach((d,j)=>d.classList.toggle("cur",j===i));
+function routeAt(i){$("#rnow").innerHTML=`<b>NOW · ${String(i+1).padStart(2,"0")} ${SHORT[i].toUpperCase()}</b><span>${SHORT[i+1]?"NEXT · "+SHORT[i+1].toUpperCase():"END OF LINE"}</span>`;$$("#route2 .sd").forEach((d,j)=>{d.classList.toggle("done",j<i);d.classList.toggle("cur",j===i)});$$("#rlbls span").forEach((d,j)=>d.classList.toggle("cur",j===i));
  const nx=STOPS[i+1]?STOPS[i+1][1]:"Terminus";$("#ledtxt").textContent=`WELCOME ABOARD VAMSS EXPRESS  ✦  NOW AT: ${STOPS[i][1].toUpperCase()}  ✦  NEXT STATION: ${nx.toUpperCase()}  ✦  PLEASE MIND THE GAP  ✦  `}
 const fpath=$("#fpath"),fLen=fpath.getTotalLength(),fico=$("#fico");
 const offAt=i=>START+i*GAP-stopX;
@@ -1802,10 +1843,13 @@ function journey(){const r=jour.getBoundingClientRect();if(r.bottom<0||r.top>inn
   $("#fd").textContent=Math.round(f*490)+" km";$("#fa").textContent=(Math.round(alt*35000/100)*100).toLocaleString("en-IN")+" ft";$("#fs").textContent=Math.round(alt*820+(f>0&&f<1?Math.min(1,f*30)*(1-alt)*260:0));$("#altp").style.strokeDashoffset=(1-f).toFixed(3);lastF=f}
  iris(scCar,$("#iris1"),r1,irisAt1[0],irisAt1[1],W_,H_);
  // ---- car
- if(r1>0&&r2<1){const cw=CW-W_,dist=c*cw;$("#cMid").style.transform=`translateX(${-dist}px)`;$("#cCity").style.transform=`translateX(${-c*(CW*.5-W_)*.5}px)`;$("#cSky").style.transform=`translateX(${-c*(CW*.3-W_)*.2}px)`;$("#lane").style.transform=`translateX(${-((dist*1.6)%120)}px)`;
+ if(r1>0&&r2<1){const cw=CW-W_,dist=c*cw;$("#cMid").style.transform=`translateX(${-dist}px)`;$("#cCity").style.transform=`translateX(${-c*(CW*.5-W_)*.5}px)`;$("#cSky").style.transform=`translateX(${-c*(CW*.3-W_)*.2}px)`;roadMarks.forEach(e=>e.style.transform=`translateX(${-((dist*1.6)%120)}px)`);
   $("#cTraffic").style.transform=`translateX(${-dist*1.7}px)`;
   $("#w1").style.transform=$("#w2").style.transform=`rotate(${dist*2.2}deg)`;
-  const dv=(c-lastC)*cw;lastC=c;const pitch=clamp(-dv*.02,-1.6,1.6),bump=Math.sin(dist*.045)*1.1+Math.sin(dist*.13)*.5;
+  const dv=(c-lastC)*cw;lastC=c;carLag+=(clamp(dv*1.4,-38,38)-carLag)*.1;carEl.style.translate=`${carLag.toFixed(1)}px 0`;
+  carBv+=(-carBounce*.18-carBv*.22)+(Math.abs(dv)>1?Math.sin(dist*.09)*.35:0);carBounce+=carBv;
+  if(!reduce&&Math.abs(dv)>2.5&&performance.now()-lastExh>130){lastExh=performance.now();puff(scCar,carEl.offsetLeft+carLag+carEl.offsetWidth*.01,carEl.offsetTop+carEl.offsetHeight*.68,"puff smk")}
+  const pitch=clamp(-dv*.025,-2,2),bump=clamp(carBounce,-3,3)+Math.sin(dist*.045)*.6;
   carBody.setAttribute("transform",`translate(0 ${bump.toFixed(2)}) rotate(${pitch.toFixed(2)} 150 100)`);
   slines.style.opacity=clamp((Math.abs(dv)-4)/30).toFixed(2);
   const carX=carEl.offsetLeft+carEl.offsetWidth*.6;let pi=0;signs.forEach((g,i)=>{const sx=600+i*640-dist;if(sx<carX+80)pi=i});signs.forEach((g,i)=>g.classList.toggle("cur",i===pi));
