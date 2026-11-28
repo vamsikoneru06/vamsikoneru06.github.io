@@ -890,7 +890,7 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 #player.used .phint,#player.open .phint{display:none}
 /* compact: when the full boombox would cover the home-page arrows */
 #player.mini .cwin{display:none}#player.mini .spk{width:54px;height:54px}#player.mini .spk i{width:28px;height:28px}#player.mini .bbody{grid-template-columns:54px minmax(0,1fr) 54px;margin-top:8px}#player.mini .pprog{margin-top:8px}#player.mini .pkeys button{height:30px}
-@media(max-width:820px){#player{padding:8px 10px 10px;bottom:72px}#player .bhandle{top:-13px;width:96px;height:15px;margin-left:-48px;border-width:3px}#player .phint,#player .cwin,#player .ctr,#player .clab small{display:none}
+@media(max-width:820px){#player{padding:8px 10px 10px;bottom:66px}#player .bhandle{top:-13px;width:96px;height:15px;margin-left:-48px;border-width:3px}#player .phint,#player .cwin,#player .ctr,#player .clab small{display:none}
  #player .pkeys button{height:28px}#player .bbody{grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;margin-top:6px}#player .spk{width:46px;height:46px}#player .spk i{width:24px;height:24px}
  #player .cas{padding:4px}#player .clab{padding:4px 8px 11px 28px}#player .clab b{font-size:17px}#player .cside{top:4px}#player .pprog{grid-template-columns:minmax(0,1fr);margin-top:6px}}
 /* playlist panel */
@@ -925,7 +925,7 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 #player .pchips button{all:unset;cursor:pointer;padding:2px 7px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 9px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 #player .pchips button[aria-pressed=true]{background:var(--pk)}
 #player .pchips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:820px){#player{left:12px;right:12px;width:auto;bottom:80px;padding:10px}#player .plist{left:-2px;right:-2px;width:auto}}
+@media(max-width:820px){#player{left:12px;right:12px;width:auto;bottom:68px;padding:10px}#player .plist{left:-2px;right:-2px;width:auto}}
 /* Spotify card on the board, same poster style */
 .card.spot{width:280px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink)}
 .card.spot:hover{box-shadow:7px 7px 0 var(--ink)}
@@ -1048,10 +1048,134 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .dock a{transition:color .35s,background .25s,text-shadow .35s}
 @media(prefers-reduced-motion:reduce){.hexw{animation:none}}
 </style>
+<style id="v7">
+/* ===== v7 · creative touches across the sections (home board untouched) ===== */
+
+/* ---------- player: telescopic antenna, LED level strip, nameplate ---------- */
+#player .bant{position:absolute;right:30px;bottom:100%;width:4px;height:26px;margin-bottom:-2px;background:linear-gradient(90deg,#8a8794,#e8e6e0 50%,#8a8794);border:1px solid var(--ink);border-radius:2px;transform-origin:50% 100%;transform:rotate(26deg);transition:height .9s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+#player .bant::after{content:"";position:absolute;left:50%;top:-7px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--tom);border:2px solid var(--ink)}
+#player.playing .bant{height:68px}
+#player .bplate{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:2px 9px;border:2px solid var(--ink);border-radius:5px;background:var(--cr);font:9px/1.3 var(--pix);letter-spacing:.12em;color:var(--ink);white-space:nowrap;pointer-events:none}
+#player .pled{display:flex;justify-content:center;gap:3px;margin:0 0 5px}
+#player .pled i{--c:var(--tl);width:10px;height:6px;border:1.5px solid var(--ink);border-radius:2px;background:color-mix(in srgb,var(--c) 45%,var(--cr))}
+#player .pled i:nth-child(n+6){--c:var(--yl)}#player .pled i:nth-child(n+9){--c:var(--pk)}
+#player.playing .pled i{animation:ledon calc(.28s + var(--i) * .05s) ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.09s)}
+#player.playing .pled i:nth-child(-n+3){animation-duration:.22s}
+@keyframes ledon{from{background:color-mix(in srgb,var(--c) 45%,var(--cr))}to{background:var(--c)}}
+#player.mini .bplate{display:none}
+@media(max-width:820px){#player .bplate{display:none}#player .pled{margin:0 0 4px;gap:2px}#player .pled i{width:8px;height:4px;border-width:1px}#player .bant{right:22px;height:16px}#player.playing .bant{height:34px}}
+
+/* ---------- section headings: a hand-drawn squiggle draws itself underneath ---------- */
+.head h2{position:relative}
+.head h2::after{content:"";position:absolute;left:2px;bottom:-12px;width:min(100%,240px);height:14px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C25 3 40 12 62 7S100 3 122 8 162 12 184 6 222 4 237 8' fill='none' stroke='%23ef4b32' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;
+ clip-path:inset(0 100% 0 0);transition:clip-path 1.1s .35s cubic-bezier(.6,0,.2,1)}
+.head.ul h2::after{clip-path:inset(0 0 0 0)}
+
+/* ---------- origin: washi tape on the notebook corners and a coffee ring ---------- */
+.pg.l::before{content:"";position:absolute;left:-18px;top:14px;width:112px;height:26px;z-index:2;background:repeating-linear-gradient(45deg,rgba(232,96,154,.78) 0 8px,rgba(255,255,255,.6) 8px 16px);transform:rotate(-34deg);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none}
+.pg.r::after{content:"";position:absolute;right:-16px;top:12px;width:104px;height:26px;z-index:2;background:repeating-linear-gradient(-45deg,rgba(99,194,179,.8) 0 8px,rgba(255,255,255,.6) 8px 16px);transform:rotate(30deg);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none}
+.pg.r::before{content:"";position:absolute;right:34px;bottom:36px;width:96px;height:96px;border-radius:50%;z-index:0;border:6px solid rgba(132,84,38,.16);box-shadow:inset 0 0 0 2px rgba(132,84,38,.08),3px 2px 0 -1px rgba(132,84,38,.1);pointer-events:none}
+
+/* ---------- work: film-strip perforations that slide with the carousel ---------- */
+.film{height:16px;margin:0;background-color:var(--ink);background-image:repeating-linear-gradient(90deg,transparent 0 10px,var(--paper) 10px 22px);background-size:100% 6px;background-repeat:no-repeat;background-position:0 50%}
+
+/* ---------- certified: VERIFIED tags land like rubber stamps ---------- */
+.ctop .vf{display:inline-block;transform:rotate(-4deg)}
+.creds.stampable .cred:not(.stamped) .vf{opacity:0}
+.cred.stamped .vf{animation:stampin .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stampin{0%{opacity:0;transform:scale(2.8) rotate(-16deg)}55%{opacity:1;transform:scale(.9) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+
+/* ---------- contact: airmail border and a paper plane you can throw ---------- */
+.postc::before{content:"";position:absolute;inset:-2px;border-radius:4px;padding:8px;pointer-events:none;background:repeating-linear-gradient(-45deg,var(--tom) 0 10px,var(--paper) 10px 20px,var(--cob) 20px 30px,var(--paper) 30px 40px);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.postc{padding:30px}
+.pplane{position:absolute;z-index:40;width:64px;height:40px;pointer-events:none;filter:drop-shadow(3px 4px 0 rgba(30,30,36,.35))}
+
+@media(prefers-reduced-motion:reduce){.head h2::after{transition:none}.cred.stamped .vf{animation:none}}
+
+/* ---------- origin: the rope ends on the lock, and the lock opens when the bead arrives ---------- */
+#lockpx .pixel i{transition:translate .55s cubic-bezier(.3,1.7,.5,1)}
+.origin.unlocked #lockpx .pixel i:nth-child(-n+27){translate:0 -11px}
+.pola2{position:relative}
+.pola2::after{content:"UNLOCKED";position:absolute;right:-10px;top:12px;padding:4px 8px;border:3px solid var(--tom);border-radius:4px;color:var(--tom);background:rgba(255,255,255,.85);font:14px/1 var(--disp);letter-spacing:.04em;transform:rotate(12deg) scale(2.4);opacity:0;transition:opacity .2s,transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.origin.unlocked .pola2::after{opacity:1;transform:rotate(12deg) scale(1)}
+
+/* ---------- build: technical-drawing frame, figure caption, stage counter, project tags ---------- */
+.bframe{position:absolute;left:47%;right:5%;top:9%;bottom:12%;z-index:1;pointer-events:none}
+.bframe .cm{position:absolute;width:24px;height:24px;border:0 solid var(--ink)}
+.bframe .cm.tl{left:0;top:0;border-width:2px 0 0 2px}.bframe .cm.tr{right:0;top:0;border-width:2px 2px 0 0}
+.bframe .cm.bl{left:0;bottom:0;border-width:0 0 2px 2px}.bframe .cm.br{right:0;bottom:0;border-width:0 2px 2px 0}
+.bnum{position:absolute;right:14px;top:6px;font:clamp(64px,8vw,124px)/1 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(30,30,36,.22)}
+.bnum small{margin-left:4px;font-size:.3em;-webkit-text-stroke:1.5px rgba(30,30,36,.35)}
+.bfig{position:absolute;left:34px;bottom:8px;display:flex;align-items:center;gap:8px;font:11px var(--pix);color:var(--ink)}
+.bfig::before{content:"";width:28px;height:2px;background:var(--tom)}
+.btags{position:absolute;inset:0}
+.btag{position:absolute;padding:5px 11px 5px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:700 11px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);white-space:nowrap;
+ animation:tagin .55s cubic-bezier(.3,1.6,.5,1) both,tagbob 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * 90ms),calc(var(--d) * -.5s)}
+.btag::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;border:1.5px solid var(--ink);background:var(--tc);vertical-align:-1px}
+@keyframes tagin{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
+@keyframes tagbob{50%{translate:0 -6px}}
+@media(max-width:820px){.bframe{left:5%;right:5%;top:6%;bottom:auto;height:46%}.bnum{font-size:56px}.btag{font-size:9.5px;padding:4px 8px 4px 7px}.btag:nth-child(n+5){display:none}.bfig{left:30px;bottom:6px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.btag{animation:none}#lockpx .pixel i{transition:none}}
+
+/* ---------- more meme stickers ---------- */
+.mm.m7{width:230px;padding:14px 12px 16px;text-align:center;background:var(--but);background-image:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 9px);background-size:100% 6px,100% 6px;background-position:0 0,0 100%;background-repeat:no-repeat}
+.mm.m7 small{color:var(--ink);letter-spacing:.12em}
+.mm.m7 b{display:block;margin-top:4px;font:34px/1 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.mm.m8{width:220px;padding:12px;background:#fff;display:grid;gap:6px}
+.mm.m8 .sb{margin:0;padding:6px 11px;border:2px solid var(--ink);border-radius:14px;font:700 19px/1.1 var(--hand);max-width:85%}
+.mm.m8 .sb.a{justify-self:start;background:#a8dcff;border-bottom-left-radius:3px}
+.mm.m8 .sb.b{justify-self:end;background:#fde2ee;border-bottom-right-radius:3px}
+.term.mm.m9{width:310px}
+.term.mm.m9 pre{font-size:11.5px;line-height:1.5}
+.mm.m10{width:138px;height:138px;border-radius:50%;background:var(--tom);color:#fff;display:grid;place-content:center;text-align:center;gap:4px}
+.mm.m10 b{font:30px/.9 var(--disp);letter-spacing:-.02em}
+.mm.m10 small{color:#ffe9e3}
+.mm.m11{width:240px;padding:12px 14px;background:#fff;display:grid;gap:8px}
+.mm .of{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:8px;align-items:center;font:10px var(--pix)}
+.mm .of i{display:block;height:14px;border:2px solid var(--ink);background:linear-gradient(var(--c),var(--c)) 0 0/var(--w) 100% no-repeat,#fff}
+.mm .of b{font:16px var(--disp);text-align:right}
+
+/* ---------- landing: VAMSS.OS boot screen ---------- */
+.loader{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;gap:0}
+.loader .lcard{position:relative;width:min(440px,88vw);padding:0 0 18px;background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.loader .lhd{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:2px solid var(--ink);background:var(--but);font:11px var(--pix);letter-spacing:.1em;color:var(--ink)}
+.loader .lhd span:last-child{margin-left:auto}
+.loader .ldots{display:flex;gap:5px}.loader .ldots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:#fff}.loader .ldots i:first-child{background:var(--tom)}
+.loader .ln{justify-content:center;margin:14px 0 6px;padding:6px 0 2px;font-size:clamp(56px,14vw,84px);overflow:hidden}
+.loader .lboot{list-style:none;margin:0 20px 14px;padding:10px 12px;min-height:172px;border:2px solid var(--ink);border-radius:8px;background:#1d1b17;font:12px/1.75 var(--mono);color:#f0eeea}
+.loader .lboot li{display:flex;justify-content:space-between;gap:10px;animation:bootin .25s ease-out both}
+.loader .lboot li::before{content:">";color:var(--mint);margin-right:8px}
+.loader .lboot li span{flex:1}
+.loader .lboot li b{font-weight:700;color:#1d1b17;background:var(--mint);padding:0 6px;border-radius:3px;font-size:10px;line-height:1.7;align-self:center}
+.loader .lboot li b.w{background:var(--but)}
+@keyframes bootin{from{opacity:0;transform:translateX(-8px)}}
+.loader .lb{width:auto;height:18px;margin:0 20px;border-radius:5px;position:relative}
+.loader .lb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16px,#fff 16px 19px);pointer-events:none}
+.loader .lb i{background:var(--cob)}
+.loader .lc{margin:10px 20px 0;text-align:right;color:var(--ink)}
+.loader .lstk{position:absolute;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;font:700 11px var(--sans);letter-spacing:.06em;color:var(--ink);box-shadow:3px 3px 0 var(--ink);animation:tagin .5s cubic-bezier(.3,1.6,.5,1) both}
+.loader .s1{left:8%;top:14%;background:var(--mint);transform:rotate(-8deg);animation-delay:.3s}
+.loader .s2{right:8%;top:22%;background:#fde2ee;transform:rotate(6deg);animation-delay:.5s}
+.loader .s3{left:12%;bottom:14%;background:var(--but);transform:rotate(4deg);animation-delay:.7s}
+@media(max-width:600px){.loader .lstk{display:none}.loader .lboot{font-size:11px;min-height:158px}}
+
+/* ---------- home board in 3D: each sticker has its own perspective and pivots on its centre ---------- */
+.card{transform-origin:50% 50%;transform:perspective(1000px) translate3d(var(--bx,0px),var(--by,0px),var(--tz,0px)) rotateX(calc(var(--rx,0deg) - var(--my,0) * 8deg)) rotateY(calc(var(--ry,0deg) + var(--mx,0) * 10deg)) rotate(calc(var(--r,0deg) + var(--br,0deg))) scale(calc(var(--z,1) * var(--bs,1)))}
+.card:hover{transform:perspective(1000px) translate3d(0,-6px,70px) rotateX(calc(var(--my,0) * -8deg)) rotateY(calc(var(--mx,0) * 10deg)) rotate(calc(var(--r,0deg) * .4)) scale(calc(var(--z,1) * 1.02))}
+.card.drag{transform:perspective(1000px) translate3d(0,0,110px) rotate(0deg) scale(calc(var(--z,1) * 1.04))}
+/* intro blast: a quick white flash */
+.blastfx{position:absolute;inset:0;z-index:40;pointer-events:none}
+.blastfx .flash2{position:absolute;inset:0;background:#fffdf5;opacity:0}
+/* during the blast itself the stickers fly over everything on the board, the player included */
+.board.blasting{z-index:25}
+@media(prefers-reduced-motion:reduce){.card,.card:hover{transform:rotate(var(--r,0deg)) scale(var(--z,1))}}
+</style>
 
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="ln" id="lname"><span>v</span><span>a</span><span>m</span><span>s</span><span>s</span></div><div class="lb"><i id="lbar"></i></div><div class="lc" id="lcount">LOADING 0%</div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="lcard"><div class="lhd"><span class="ldots"><i></i><i></i><i></i></span><span>VAMSS.OS</span><span>v06</span></div><div class="ln" id="lname"><span>v</span><span>a</span><span>m</span><span>s</span><span>s</span></div><ol class="lboot" id="lboot"></ol><div class="lb"><i id="lbar"></i></div><div class="lc" id="lcount">LOADING 0%</div></div><span class="lstk s1">BUILT IN CHENNAI</span><span class="lstk s2">NO BUGS (PROBABLY)</span><span class="lstk s3">EST. RAJAHMUNDRY</span></div>
 <div class="mcur" id="cur" aria-hidden="true"><i class="dot"></i><i class="ring"><span id="curl"></span></i></div>
 
 <header class="status">
@@ -1075,12 +1199,12 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
     </div>
   </div>
   <div class="player" id="player" data-cur="play">
-    <i class="bhandle" aria-hidden="true"></i>
+    <i class="bhandle" aria-hidden="true"></i><i class="bant" aria-hidden="true"></i><span class="bplate" aria-hidden="true">VAMSS STEREO</span>
     <div class="phint" aria-hidden="true"><span>press play</span><svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 8C24 2 46 6 58 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M50 26 59 30 61 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="pkeys"><button type="button" id="pprev" aria-label="Previous track"><svg viewBox="0 0 14 14"><path d="M3 2h2v10H3zM12 2v10L5 7z"/></svg></button><button type="button" class="big" id="pplay" aria-label="Play"><svg viewBox="0 0 14 14" id="picon"><path d="M3.5 1.5l9 5.5-9 5.5z"/></svg></button><button type="button" id="pnext" aria-label="Next track"><svg viewBox="0 0 14 14"><path d="M9 2h2v10H9zM2 2v10l7-5z"/></svg></button><button type="button" id="plistb" aria-label="Playlist" aria-expanded="false"><svg viewBox="0 0 14 14"><path d="M1 3h12v1.6H1zM1 6.2h12v1.6H1zM1 9.4h8V11H1z"/></svg></button></div>
     <div class="bbody">
       <div class="spk" aria-hidden="true"><i></i></div>
-      <div class="cas"><div class="clab"><span class="cside" id="pini">A</span><b id="ptitle">Paper Planes</b><small id="part">Vamsi · Original</small></div><div class="cwin" aria-hidden="true"><i class="reel rl"></i><i class="ctape"></i><i class="reel rr"></i></div></div>
+      <div class="cas"><div class="pled" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div><div class="clab"><span class="cside" id="pini">A</span><b id="ptitle">Paper Planes</b><small id="part">Vamsi · Original</small></div><div class="cwin" aria-hidden="true"><i class="reel rl"></i><i class="ctape"></i><i class="reel rr"></i></div></div>
       <div class="spk" aria-hidden="true"><i></i></div>
     </div>
     <div class="pprog"><span class="ctr" id="pcur">0:00</span><div class="pbar" id="pbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="pfill"></i></div><span class="ctr" id="pdur">--:--</span></div>
@@ -1142,8 +1266,8 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
     <div class="ctrls"><button class="rb" id="wprev" aria-label="Previous project"><svg viewBox="0 0 20 20"><path d="M13 3l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button><span class="count" id="wcount">1 / 22</span><button class="rb" id="wnext" aria-label="Next project"><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button></div>
   </div>
   <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
-  <div class="track" id="wtrack" tabindex="0" aria-label="Projects carousel" data-cur="drag"></div>
-  <div class="dots" id="wdots"></div>
+  <div class="film" aria-hidden="true"></div><div class="track" id="wtrack" tabindex="0" aria-label="Projects carousel" data-cur="drag"></div>
+  <div class="film" aria-hidden="true"></div><div class="dots" id="wdots"></div>
 </section>
 
 <section class="morph" id="build" aria-label="What I build, as a 3D particle morph">
@@ -1157,6 +1281,7 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
     </div>
     <div class="mprog"><i id="mprog"></i></div>
     <div class="mhint">MOVE YOUR MOUSE TO TILT</div>
+    <div class="bframe" aria-hidden="true"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><span class="bnum" id="bnum">01<small>/04</small></span><span class="bfig" id="bfig">FIG. 01 · PADLOCK</span><div class="btags" id="btags"></div></div>
   </div>
 </section>
 
@@ -1334,6 +1459,7 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
       <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/vamsi-koneru06" target="_blank" rel="noopener" data-cur="open">vamsi-koneru06</a></div>
       <div class="row"><span>ICON_github GitHub</span><a href="https://github.com/vamsikoneru06" target="_blank" rel="noopener" data-cur="open">vamsikoneru06</a></div>
       <div class="row"><span>Profile link</span><button type="button" id="copy">Copy LinkedIn URL</button></div>
+      <div class="row"><span>Paper plane</span><button type="button" id="throwp">Throw one</button></div>
     </div>
   </div></div>
   <footer><span>© 2026 Mohan Vamsi Koneru · vamss</span><a href="#top">Back to the board ↑</a></footer>
@@ -1427,34 +1553,45 @@ PORT      STATE     SERVICE
 1337/tcp  <span class="ok">open</span>      side-quests</pre>`],
  ["mm m5",420,1000,3,`<small class="mh">MODEL CONFIDENCE</small><div class="cf"><span>dog</span><b>99.7%</b></div><div class="cfb"><i></i></div><p>the image: a muffin.</p><small class="mh">ml, in one sticker</small>`],
  ["mm m6",1040,1420,-3,`<b><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14.5H1z" fill="currentColor"/><path d="M8 6v4.2M8 11.8v1" stroke="#fff" stroke-width="1.8"/></svg>git push --force</b><small>FRIDAY · 5:59 PM · WHAT COULD GO WRONG</small>`],
+ ["mm m7",1180,1480,-4,`<small>THERE&#39;S NO PLACE LIKE</small><b>127.0.0.1</b>`],
+ ["mm m8",2420,1240,5,`<p class="sb a">Knock knock.</p><p class="sb b">Race condition.</p><p class="sb a">Who&#39;s there?</p>`],
+ ["term mm m9",560,1500,-3,`<div class="bar"><i></i><i></i><i></i></div><pre><span class="ok">$</span> git commit -m "final_FINAL_v3_real(2)"
+[main 4f2a1c] 1 file changed,
+<span class="warn">9000 insertions(+)</span>, <span class="bad">8999 deletions(-)</span></pre>`],
+ ["mm m10",2480,560,8,`<b>HIRE ME</b><small>I FIX THE BUGS<br>I WROTE</small>`],
+ ["mm m11",300,1260,-6,`<small class="mh">OVERFITTING, EXPLAINED</small><div class="of"><span>TRAIN</span><i style="--w:100%;--c:#63c2b3"></i><b>100%</b></div><div class="of"><span>REAL LIFE</span><i style="--w:12%;--c:#e8609a"></i><b>12%</b></div>`],
  ["mini",2260,1060,4,`<svg viewBox="0 0 216 120"><g fill="#fff" stroke="#1e1e24" stroke-width="2">${[0,1,2,3].map(i=>`<rect x="${30+i*8}" y="${78-i*20}" width="${140-i*16}" height="16" rx="3"/>`).join("")}</g><g style="font:10px Silkscreen,monospace;fill:#1e1e24">${["EMBED","GQA+ROPE","MLP","LM HEAD"].map((t,i)=>`<text x="108" y="${90-i*20}" text-anchor="middle">${t}</text>`).join("")}</g><path d="M190 96V22" stroke="#2a48e0" stroke-width="3" stroke-dasharray="4 5" class="a-flow"/><circle cx="190" cy="18" r="5" fill="#ef4b32"/></svg><p><b>Aether-16G</b> · ~250M params, random init</p>`]
 ];
 const board=$("#board"),K=innerWidth<700?.66:innerWidth<1100?.8:1,kx=x=>Math.round(1400+(x-1400)*K),ky=y=>Math.round(950+(y-950)*K);
-board.style.setProperty("--z",innerWidth<700?.62:innerWidth<1100?.85:1);
+board.style.setProperty("--z",innerWidth<700?.62:innerWidth<1100?.8:innerWidth<1600?.9:1);
 board.insertAdjacentHTML("beforeend",CARDS.map(([c,x,y,r,h],i)=>`<div class="card ${c}" data-cur="move" data-x="${kx(x)}" data-y="${ky(y)}" style="left:${kx(x)}px;top:${ky(y)}px;--r:${r}deg;z-index:${i+2}">${h}</div>`).join(""));
 board.insertAdjacentHTML("beforeend",`<div class="pxh" style="position:absolute;left:${kx(1700)}px;top:${ky(745)}px">${pix(LOCK,{X:"#1e1e24",Y:"#ef4b32"},7)}</div><div class="pxh" style="position:absolute;left:${kx(1015)}px;top:${ky(1000)}px">${pix(FLOW,{R:"#ef4b32",B:"#ffd45c",G:"#2e9e6a"},6)}</div><div class="pxh" style="position:absolute;left:${kx(1260)}px;top:${ky(640)}px">${pix(SPARK,{Y:"#ffd45c",W:"#fff"},5)}</div><div class="pxh" style="position:absolute;left:${kx(820)}px;top:${ky(880)}px">${pix(SPARK,{Y:"#2a48e0",W:"#fff"},4)}</div>`);
 /* lay the board out around the name: the most important cards go in the free space you can actually see
    (clear of the name, the arrows, the player and the dock); the rest wait just off screen for dragging */
-const PRI={"tag2":0,"mm m1":0,"spot":0,"clock":1,"mm m2":1,"nowc":1,"term":1,"pass":2,"hexs":2,"mm m3":2,"term mm m4":2,"mm m5":2,"mm m6":3,"term xs":3,"gpa":3,"pola":3};
+const PRI={"tag2":0,"mm m1":0,"spot":0,"clock":1,"mm m2":1,"nowc":1,"term":1,"pass":2,"hexs":2,"mm m3":2,"term mm m4":2,"mm m5":2,"mm m6":3,"mm m7":1,"mm m8":1,"term mm m9":2,"mm m10":2,"mm m11":2,"term xs":3,"gpa":3,"pola":3};
 function layoutBoard(){const wr=$(".wrap"),pl=$("#player"),dk=$(".dock"),br=board.getBoundingClientRect(),z=parseFloat(board.style.getPropertyValue("--z"))||1,mob=innerWidth<700;
- const W=wr.clientWidth,H=wr.clientHeight,vx=1400-W/2,vy=950-H/2,pad=mob?10:22,gap=mob?8:14;
+ const W=wr.clientWidth,H=wr.clientHeight,vx=1400-W/2,vy=950-H/2,pad=mob?10:18,gap=mob?8:12;
+ // stickers may overlap each other's edges a little, like a sticker-bombed laptop (never the name, arrows, player or dock)
+ const ovl=o=>Math.min(26,Math.min(o.r-o.l,o.b-o.t)*.15);
  const rr=e=>{const r=e.getBoundingClientRect();return{l:r.left-br.left,t:r.top-br.top,r:r.right-br.left,b:r.bottom-br.top}};
  const grow=(r,p)=>({l:r.l-p,t:r.t-p,r:r.r+p,b:r.b+p}),hit=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
  const n=rr($(".center .name")),w=rr($(".center .ways")),dh=dk.offsetHeight,dw=dk.offsetWidth,dTop=innerHeight-18-dh-44;
  const view={l:vx,t:vy,r:vx+W,b:vy+H};
- const obst=[grow(n,pad),grow(w,pad),{l:vx+pl.offsetLeft-gap,t:vy+pl.offsetTop-gap,r:vx+pl.offsetLeft+pl.offsetWidth+gap,b:vy+pl.offsetTop+pl.offsetHeight+gap},{l:vx+(W-dw)/2-gap,t:vy+dTop-gap,r:vx+(W+dw)/2+gap,b:vy+H+40}];
+ const obst=[grow(n,pad),grow(w,pad),{l:vx+pl.offsetLeft-gap,t:vy+pl.offsetTop-gap,r:vx+pl.offsetLeft+pl.offsetWidth+gap,b:vy+pl.offsetTop+pl.offsetHeight+gap},{l:vx+(W-dw)/2-gap,t:vy+dTop-gap,r:vx+(W+dw)/2+gap,b:vy+H+40},
+  /* the player's handle and its antenna (which extends while playing) rise above the player */
+  {l:vx+pl.offsetLeft+pl.offsetWidth-80,t:vy+pl.offsetTop-80,r:vx+pl.offsetLeft+pl.offsetWidth+gap,b:vy+pl.offsetTop},{l:vx+pl.offsetLeft+pl.offsetWidth/2-80,t:vy+pl.offsetTop-34,r:vx+pl.offsetLeft+pl.offsetWidth/2+80,b:vy+pl.offsetTop}];
  // rotated, scaled box of a card relative to its left/top (transform-origin is the top-left corner)
  const box=el=>{const isCard=el.classList.contains("card"),s=isCard?z:1,m=isCard?el:(el.firstElementChild||el),cw=m.offsetWidth*s,ch=(m.offsetHeight+(el.classList.contains("folder")?30:0))*s,a=(parseFloat(el.style.getPropertyValue("--r"))||0)*Math.PI/180;
-  if(!isCard)return{x0:0,y0:0,w:cw,h:ch};const c=Math.cos(a),sn=Math.sin(a),xs=[0,cw*c,-ch*sn,cw*c-ch*sn],ys=[0,cw*sn,ch*c,cw*sn+ch*c];
-  const x0=Math.min(...xs),y0=Math.min(...ys);return{x0,y0,w:Math.max(...xs)-x0,h:Math.max(...ys)-y0}};
+  if(!isCard)return{x0:0,y0:0,w:cw,h:ch};const c=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a)),RW=cw*c+ch*sn,RH=cw*sn+ch*c;
+  return{x0:m.offsetWidth/2-RW/2,y0:(ch/s)/2-RH/2,w:RW,h:RH}};
  const items=[...board.querySelectorAll(".card,.pxh")].map(el=>{const b=box(el),cls=el.className.replace(/^card /,"");return{el,b,p:el.classList.contains("pxh")?5:(PRI[cls]??4),px:+(el.dataset.x||parseFloat(el.style.left)),py:+(el.dataset.y||parseFloat(el.style.top))}}).sort((a,b)=>a.p-b.p);
  const placed=[];
  const fit=(it,reg,extra,step)=>{let best=null,bs=1e18;const {b}=it;
   for(let y=reg.t;y+b.h<=reg.b;y+=step)for(let x=reg.l;x+b.w<=reg.r;x+=step){const r={l:x,t:y,r:x+b.w,b:y+b.h};
-   if(obst.some(o=>hit(r,o))||placed.some(o=>hit(r,grow(o,gap)))||(extra&&hit(r,extra)))continue;
+   if(obst.some(o=>hit(r,o))||placed.some(o=>hit(r,grow(o,-ovl(o))))||(extra&&hit(r,extra)))continue;
    const s=(x-b.x0-it.px)**2+(y-b.y0-it.py)**2;if(s<bs){bs=s;best=r}}return best};
  const inView={l:view.l+pad,t:view.t+pad*.6,r:view.r-pad,b:view.b-pad*.6},left=[];
- items.forEach(it=>{const r=fit(it,inView,null,mob?10:16);if(r){placed.push(r);it.r=r}else left.push(it)});
+ items.forEach(it=>{const r=fit(it,inView,null,mob?8:12);if(r){placed.push(r);it.r=r}else left.push(it)});
  // the rest go just off screen, so dragging the board finds them
  left.forEach(it=>{const r=fit(it,{l:40,t:40,r:2760,b:1860},grow(view,4),24);if(r){placed.push(r);it.r=r}});
  items.forEach(it=>{if(!it.r)return;it.el.style.left=Math.round(it.r.l-it.b.x0)+"px";it.el.style.top=Math.round(it.r.t-it.b.y0)+"px"})}
@@ -1560,11 +1697,13 @@ let torch=false,tW=0,tH=0,tR=0,tPts=[],tLast=-1,tLen=0,tCur=0,eCur=0,tFollow=fal
 const chead=$("#chead");
 function off(el){let x=0,y=0;while(el&&el!==book){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}}
 function buildThread(){const W=book.offsetWidth,H=book.offsetHeight;if(!W||!H)return;tW=W;tH=H;tR=Math.max(130,Math.min(230,Math.min(W/2,H)*.32));
- const pts=[],sel=[".pg.l .hand",".pg.l .big2",...$$(".pg.l .hw").map((_,i)=>`.pg.l .hw:nth-of-type(${i+1})`),".pg.r .lined",".pg.r .check",".pg.r .pola2"];let dir=1;
+ const pts=[],sel=[".pg.l .hand",".pg.l .big2",...$$(".pg.l .hw").map((_,i)=>`.pg.l .hw:nth-of-type(${i+1})`),".pg.r .lined",".pg.r .check"];let dir=1;
  sel.forEach(s=>{const el=book.querySelector(s);if(!el||!el.offsetWidth)return;const o=off(el),w=el.offsetWidth,h=el.offsetHeight,rows=Math.max(1,Math.round(h/(tR*1.1)));
   for(let k=0;k<rows;k++){const y=o.y+h*(k+.5)/rows,a=o.x+Math.min(w*.2,tR*.55),b=o.x+w-Math.min(w*.2,tR*.55);
    // sweep across wide blocks, snaking left/right so the light passes every line
    if(w>tR*1.3){pts.push(dir>0?[a,y]:[b,y],dir>0?[b,y]:[a,y]);dir=-dir}else pts.push([o.x+w/2,y])}});
+ // the rope ends on the lock in the polaroid
+ {const lk=book.querySelector("#lockpx");if(lk&&lk.offsetWidth){const o=off(lk);pts.push([o.x+lk.offsetWidth/2,o.y+lk.offsetHeight/2])}}
  if(pts.length<2)return;
  // Catmull-Rom through the points, as cubic Béziers
  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
@@ -1577,7 +1716,7 @@ function buildThread(){const W=book.offsetWidth,H=book.offsetHeight;if(!W||!H)re
 function drawTorch(t,end){const key=Math.round(t*4000)*10+Math.round(end*9);if(key===tLast||!tPts.length)return;tLast=key;
  // the bead rides the exact tip of the thread; the torch is centred on it
  const h=cmeas.getPointAtLength(t*tLen),hx=h.x,hy=h.y;tHy=hy;chead.setAttribute("transform",`translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
- origin.classList.toggle("done",end>=1);
+ origin.classList.toggle("done",end>=1);origin.classList.toggle("unlocked",t>=.995);
  tx.globalCompositeOperation="source-over";tx.clearRect(0,0,tW,tH);if(end>=1)return;
  tx.fillStyle=`rgba(4,4,10,${(.9*(1-end)).toFixed(3)})`;tx.fillRect(0,0,tW,tH);
  const n=Math.round(t*(tPts.length-1)),R=tR,disc=(x,y,r,a)=>{const g=tx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.6,`rgba(0,0,0,${a*.75})`);g.addColorStop(1,"rgba(0,0,0,0)");tx.fillStyle=g;tx.fillRect(x-r,y-r,2*r,2*r)};
@@ -1940,29 +2079,35 @@ const loader=$("#loader");
 function bootBoard(){const G=window.gsap,bd=$("#board"),cards=$$(".board .card"),ctr=$(".board .center");
  const nameIn=()=>{if(A){A({targets:".board .pixel i",scale:[0,1],delay:A.stagger(6,{from:"center"}),duration:500,easing:"easeOutBack"});A({targets:".center .gl .sl",translateX:(el,i)=>[(i%2?1:-1)*400,0],opacity:[0,1],delay:A.stagger(40),duration:900,easing:"easeOutExpo"})}};
  if(reduce||!G){bd.classList.remove("preboom");if(!reduce)nameIn();return}
- // 1) cards deal into one straight line  2) squeeze  3) boom: they blast to their spots and the name comes up
- const W=Math.min(innerWidth,1500),n=cards.length,L=W*.86,step=n>1?L/(n-1):0,cx=1400,cy=950;
- const geo=cards.map(c=>({x:c.offsetLeft,y:c.offsetTop,w:c.offsetWidth,h:c.offsetHeight,r:parseFloat(getComputedStyle(c).getPropertyValue("--r"))||0}));
- const avgW=geo.reduce((a,g)=>a+g.w,0)/n,sc=Math.min(.42,Math.max(.16,(step*1.9)/avgW));
- const order=cards.map((c,i)=>i).sort((a,b)=>geo[a].x-geo[b].x),slot=[];order.forEach((ci,k)=>slot[ci]=k);
- const line=i=>{const g=geo[i],lx=cx-L/2+slot[i]*step;return{x:lx-g.x-g.w*sc/2,y:cy-g.y-g.h*sc/2}};
- G.set(cards,{"--bx":i=>(line(i).x+innerWidth*.7)+"px","--by":i=>line(i).y+"px","--bs":sc,"--br":i=>(-geo[i].r)+"deg",opacity:0});
+ // 1) gather: every sticker drops into one small pile in the middle  2) squeeze: it crushes smaller and smaller, trembling
+ // 3) blast: flash, everything flies right at your face and hangs there, then slaps down onto its spot  4) only then the name
+ const cx=1400,cy=950,rr=(a,b)=>a+Math.random()*(b-a),wrapEl=$(".wrap");
+ const geo=cards.map(c=>({dx:cx-(c.offsetLeft+c.offsetWidth/2),dy:cy-(c.offsetTop+c.offsetHeight/2)}));
+ G.set(cards,{"--bx":i=>geo[i].dx+"px","--by":i=>geo[i].dy+"px","--tz":"-900px","--bs":.4,"--br":()=>rr(-30,30)+"deg","--rx":"0deg","--ry":"0deg",opacity:0});
  G.set([ctr,".board .pixel"],{opacity:0});bd.classList.add("boom");bd.classList.remove("preboom");
- const tl=G.timeline({onComplete(){bd.classList.remove("boom");cards.forEach(c=>["--bx","--by","--bs","--br"].forEach(p=>c.style.removeProperty(p)))}});
- tl.to(cards,{"--bx":i=>line(i).x+"px",opacity:1,duration:.55,ease:"power3.out",stagger:{each:.03,from:"start"}})
-   .to(cards,{"--bx":i=>(line(i).x+(cx-(cx-L/2+slot[i]*step))*.28)+"px","--bs":sc*.9,duration:.38,ease:"power2.in"},"+=.2")
-   .fromTo(".wrap",{x:-3},{x:3,duration:.05,repeat:5,yoyo:true,ease:"none",clearProps:"transform"},"<")
-   .add(()=>{["","t"].forEach((c,k)=>{const r=document.createElement("i");r.className="shock "+c;bd.append(r);G.fromTo(r,{scale:0,opacity:1},{scale:1,opacity:0,duration:1.2,delay:k*.07,ease:"expo.out",onComplete:()=>r.remove()})});
-     G.fromTo(".wrap",{x:-9,y:5},{x:0,y:0,duration:.7,ease:"elastic.out(1,.25)",clearProps:"transform"});nameIn()})
-   .to(cards,{"--bx":"0px","--by":"0px","--bs":1,"--br":"0deg",duration:1.25,ease:"back.out(1.5)",stagger:{each:.008,from:"center"}},"<")
-   .to([ctr,".board .pixel"],{opacity:1,duration:.5,ease:"power1.out"},"<.05")}
+ const fx=document.createElement("div");fx.className="blastfx";fx.innerHTML='<i class="flash2"></i>';wrapEl.append(fx);
+ const tl=G.timeline({onComplete(){bd.classList.remove("boom","blasting");fx.remove();cards.forEach(c=>["--bx","--by","--tz","--rx","--ry","--br","--bs"].forEach(p=>c.style.removeProperty(p)))}});
+ tl.to(cards,{"--tz":"0px",opacity:1,duration:.45,ease:"power3.out",stagger:{each:.018,from:"random"}})
+   // squeeze: crushing smaller, twisting, trembling faster
+   .to(cards,{"--bs":.13,"--bx":i=>geo[i].dx+rr(-5,5)+"px","--by":i=>geo[i].dy+rr(-5,5)+"px","--br":()=>rr(-70,70)+"deg",duration:1.3,ease:"power4.in"})
+   .fromTo(wrapEl,{x:0},{keyframes:Array.from({length:22},(_,k)=>({x:(k%2?1:-1)*(1+k*.55),y:(k%3-1)*k*.25,duration:Math.max(.018,.07-k*.0024)})).concat([{x:0,y:0,duration:.02}]),clearProps:"transform"},"<.25")
+   // blast
+   .add(()=>{bd.classList.add("blasting");["","t"].forEach((c,k)=>{const r=document.createElement("i");r.className="shock "+c;bd.append(r);G.fromTo(r,{scale:0,opacity:1},{scale:1.4,opacity:0,duration:1.1,delay:k*.05,ease:"expo.out",onComplete:()=>r.remove()})});
+     G.fromTo(fx.querySelector(".flash2"),{opacity:.92},{opacity:0,duration:.45,ease:"power2.out"});
+     G.fromTo(wrapEl,{x:-30,y:18,rotation:-1.4},{x:0,y:0,rotation:0,duration:1.1,ease:"elastic.out(1,.18)",clearProps:"transform"})})
+   .to(cards,{keyframes:[{"--bx":i=>geo[i].dx*.4+"px","--by":i=>geo[i].dy*.4+"px","--tz":()=>rr(760,900)+"px","--bs":1.25,"--rx":()=>rr(-40,40)+"deg","--ry":()=>rr(-50,50)+"deg","--br":()=>rr(-25,25)+"deg",duration:.42,ease:"power3.out"},
+     {"--tz":()=>rr(700,860)+"px","--rx":()=>rr(-20,20)+"deg",duration:.28,ease:"sine.inOut"},
+     {"--bx":"0px","--by":"0px","--tz":"0px","--bs":1,"--rx":"0deg","--ry":"0deg","--br":"0deg",duration:.8,ease:"back.out(1.6)"}],stagger:{each:.01,from:"random"}},"<")
+   // the name comes up last, once the stickers have landed
+   .add(()=>bd.classList.remove("blasting"),">-.15").to(ctr,{opacity:1,duration:.3,ease:"power1.out"},"<").add(nameIn,"<")
+   .to(".board .pixel",{opacity:1,duration:.4,ease:"power1.out"},"<.3")}
 safe("loader",()=>{if(!A||reduce){loader.classList.add("done");return}
  const st={p:0};A.timeline({easing:"easeOutExpo"})
   .add({targets:"#lname span",translateY:[120,0],rotate:[18,0],opacity:[0,1],delay:A.stagger(70),duration:800})
-  .add({targets:st,p:100,duration:1000,easing:"easeInOutQuad",update:()=>{$("#lbar").style.transform=`scaleX(${st.p/100})`;$("#lcount").textContent=`LOADING ${Math.round(st.p)}%`}},"-=500")
+  .add({targets:st,p:100,duration:1800,easing:"easeInOutQuad",update:()=>{$("#lbar").style.transform=`scaleX(${st.p/100})`;$("#lcount").textContent=`LOADING ${Math.round(st.p)}%`}},"-=500")
   .add({targets:"#lname span",translateY:[0,-140],opacity:[1,0],delay:A.stagger(40),duration:500,easing:"easeInExpo"})
   .add({targets:loader,clipPath:["inset(0% 0% 0% 0%)","inset(0% 0% 100% 0%)"],duration:700,easing:"easeInOutQuart",complete:()=>{loader.classList.add("done");bootBoard()}},"-=200")});
-setTimeout(()=>loader.classList.add("done"),4500);
+setTimeout(()=>loader.classList.add("done"),5500);
 
 /* ---------- page transitions (anime.js) ---------- */
 let tIdx=0;const TT=["bars","iris","pix","diag"];
@@ -2178,6 +2323,71 @@ safe("glass",()=>{const ua=navigator.userAgentData;const chromium=!!(ua&&ua.bran
   let to;const rb=()=>{clearTimeout(to);to=setTimeout(build,200)};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(build,300));addEventListener("resize",rb);
  if(window.ResizeObserver){const ro=new ResizeObserver(rb);[".dock","#legs"].forEach(s=>{const e=$(s);if(e)ro.observe(e)})}});
+})();
+</script>
+<script>
+/* ===== v7 · creative touches ===== */
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const safe=(n,f)=>{try{f()}catch(e){console.warn("v7 "+n,e)}};
+const seen=(els,fn,th=.35)=>{if(!window.IntersectionObserver){els.forEach(fn);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fn(e.target)}}),{threshold:th});els.forEach(e=>io.observe(e))};
+
+// section headings: squiggle draws itself when the heading arrives
+safe("ul",()=>seen($$(".head"),h=>h.classList.add("ul"),.6));
+
+// work: the film-strip perforations slide with the carousel
+safe("film",()=>{const wt=$("#wtrack"),films=$$(".film");if(!wt)return;const upd=()=>films.forEach(f=>f.style.backgroundPosition=`${-wt.scrollLeft}px 50%`);wt.addEventListener("scroll",upd,{passive:true});upd()});
+
+// certified: stamp each VERIFIED tag on in turn
+safe("stamp",()=>{const box=$(".creds");if(!box)return;box.classList.add("stampable");seen([box],()=>$$(".creds .cred").forEach((c,i)=>setTimeout(()=>c.classList.add("stamped"),reduce?0:300+i*260)),.3)});
+
+// stack: soft mechanical key clicks whenever a key goes down (clicks, typing, or the auto-typing demo)
+safe("clack",()=>{const keys=$("#keys");if(!keys)return;let ac=null;
+ const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}};
+ ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+ const clack=()=>{if(!ac||ac.state!=="running")return;const n=Math.floor(ac.sampleRate*.035),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=1800+Math.random()*1200;f.Q.value=1.4;g.gain.value=.16;
+  s.connect(f);f.connect(g);g.connect(ac.destination);s.start()};
+ new MutationObserver(ms=>{if(ms.some(m=>m.target.classList&&m.target.classList.contains("down")&&!(m.oldValue||"").includes("down")))clack()})
+  .observe(keys,{subtree:true,attributes:true,attributeFilter:["class"],attributeOldValue:true})});
+
+// contact: throw a paper plane that loops across the section
+safe("plane",()=>{const btn=$("#throwp"),sec=$(".contact");if(!btn||!sec)return;
+ const SVG='<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 20 62 3 36 37 28 24Z" fill="#f7f6f1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 3 28 24 26 34 36 37" fill="#ffd45c" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 20 28 24" stroke="#1e1e24" stroke-width="2"/></svg>';
+ btn.addEventListener("click",()=>{const sr=sec.getBoundingClientRect(),br=btn.getBoundingClientRect(),p=document.createElement("div");p.className="pplane";p.innerHTML=SVG;
+  const x0=br.left-sr.left,y0=br.top-sr.top-30;p.style.left=x0+"px";p.style.top=y0+"px";sec.append(p);
+  if(reduce){setTimeout(()=>p.remove(),800);return}
+  const W=sr.width;p.animate([{transform:"translate(0,0) rotate(-8deg) scale(.6)",opacity:0},{transform:"translate(-80px,-60px) rotate(-30deg) scale(1)",opacity:1,offset:.12},{transform:`translate(${-W*.35}px,-220px) rotate(-150deg)`,offset:.38},{transform:`translate(${-W*.25}px,-330px) rotate(-250deg)`,offset:.55},{transform:`translate(${W*.15}px,-260px) rotate(-340deg)`,offset:.75},{transform:`translate(${W*.7}px,-420px) rotate(-370deg)`,opacity:1}],{duration:2600,easing:"cubic-bezier(.4,0,.3,1)"}).onfinish=()=>p.remove();
+  btn.textContent="Throw another"})});
+
+// build: each stage of the 3D morph gets its own figure caption, counter and project tags
+safe("build",()=>{const ch=$("#mch"),num=$("#bnum"),fig=$("#bfig"),tags=$("#btags");if(!ch||!num)return;
+ const FIG=["PADLOCK","NEURAL NET","BROWSER WINDOW","GLOBE · RJA → MAA"],COL=["#ef4b32","#2a48e0","#1e1e24","#ffd45c"];
+ const TAGS=[["ZeroDay-Radar","PyXSSHunter","recon-toolkit","TimelineWeave","VRAMscope","OWASP ZAP"],
+  ["micrograd","Aether-16G","Inference engine","Offline RAG","LoRA","GRPO"],
+  ["NearMe","VASH","CognitiveVault","RHLab","AlgoRefine","FastAPI + React"],
+  ["RJA","MAA","490 km by air","GST Road","EMU to Potheri","SRM"]];
+ const POS=[[3,16],[60,4],[74,40],[0,60],[66,78],[26,90]];let cur=-1;
+ const show=k=>{if(k<0||k===cur)return;cur=k;num.innerHTML=`0${k+1}<small>/04</small>`;fig.textContent=`FIG. 0${k+1} · ${FIG[k]}`;
+  // tags on the right half are anchored from the right so they never run off a narrow screen
+  tags.innerHTML=TAGS[k].map((t,i)=>{const [x,y]=POS[i],h=x>50?`right:${Math.max(2,100-x-22)}%`:`left:${x}%`;return `<span class="btag" style="${h};top:${y}%;--d:${i};--tc:${COL[k]}">${t}</span>`}).join("")};
+ const sync=()=>show([...ch.children].findIndex(li=>li.classList.contains("on")));
+ new MutationObserver(sync).observe(ch,{subtree:true,attributes:true,attributeFilter:["class"]});sync();if(cur<0)show(0)});
+
+// landing: boot lines tick off as the load percentage climbs
+safe("boot",()=>{const lc=$("#lcount"),ol=$("#lboot");if(!lc||!ol)return;
+ const LINES=[[0,"waking up the hamsters","OK"],[14,"mounting projects/ ... 22 found","OK"],[30,"brewing filter coffee","HOT"],[46,"teaching the model to say hi","OK"],[62,"checking for bugs ... found 0","LIE"],[78,"loading torch + thread","OK"],[92,"ready. scroll gently.","GO"]];
+ let shown=0;const tick=()=>{const v=parseInt((lc.textContent.match(/\d+/)||[0])[0],10);
+  while(shown<LINES.length&&v>=LINES[shown][0]){const [,txt,tag]=LINES[shown];ol.insertAdjacentHTML("beforeend",`<li><span>${txt}</span><b class="${tag==="OK"||tag==="GO"?"":"w"}">${tag}</b></li>`);shown++}};
+ tick();new MutationObserver(tick).observe(lc,{childList:true,characterData:true,subtree:true})});
+
+// home board: every sticker tilts gently in 3D to face the cursor
+safe("tilt",()=>{if(reduce||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;const wrap=$(".wrap"),bd=$("#board");if(!wrap||!bd)return;
+ let tx=0,ty=0,mx=0,my=0,raf=0;
+ const step=()=>{mx+=(tx-mx)*.12;my+=(ty-my)*.12;bd.style.setProperty("--mx",mx.toFixed(3));bd.style.setProperty("--my",my.toFixed(3));raf=Math.abs(tx-mx)+Math.abs(ty-my)>.002?requestAnimationFrame(step):0};
+ wrap.addEventListener("pointermove",e=>{const r=wrap.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+ wrap.addEventListener("pointerleave",()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(step)})});
 })();
 </script>
 </body>
