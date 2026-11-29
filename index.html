@@ -108,6 +108,8 @@ html.hascur .mcur{display:block}
 .name{font:clamp(58px,10.5vw,168px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.02em;margin:0;position:relative;display:inline-block}
 .gl{position:relative;display:block;color:transparent}
 .gl .sl{position:absolute;inset:0;color:var(--c);transition:transform .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+/* slice copies are drawn from data-t so search engines read the name once, not ten times */
+.gl .sl::before{content:attr(data-t)}
 .gl.ink{--c:var(--ink)}.gl.cob{--c:var(--cob)}
 .pixel{position:absolute;display:grid;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(30,30,36,.15))}
 .pixel i{display:block}
@@ -1270,7 +1272,7 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 <section class="wrap gridbg" id="top" aria-label="Pin board. Drag to look around." data-cur="drag">
   <div class="board gridbg preboom" id="board">
     <div class="center">
-      <h1 class="name" aria-label="Vamsi Koneru"><span class="gl cob" data-t="Vamsi">Vamsi</span><span class="gl ink" data-t="Koneru">Koneru</span></h1>
+      <h1 class="name" aria-label="Vamsi Koneru"><span class="gl cob" data-t="Vamsi">Vamsi</span> <span class="gl ink" data-t="Koneru">Koneru</span></h1>
       <div class="ways">
         <button class="way u" data-to="about"><svg viewBox="0 0 14 34"><path d="M7 33V2M1 8l6-6 6 6" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>about me</button>
         <button class="way l" data-to="work"><svg viewBox="0 0 38 14"><path d="M37 7H2M8 1L2 7l6 6" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>work</button>
@@ -1566,7 +1568,7 @@ const NAME=s=>({openjdk:"Java",dotnet:"C# / .NET",cplusplus:"C / C++",nodedotjs:
 /* ---------- sliced glitch type ---------- */
 const RAIN=["#f5f3ec"];
 const REST=.25; // resting glitch offset: small so the name reads cleanly; hover/drag still shake it
-function slice(el){const t=el.dataset.t,n=9,rain=el.classList.contains("rainbow");for(let i=0;i<n;i++){const s=document.createElement("span");s.className="sl";s.setAttribute("aria-hidden","true");s.textContent=t;s.style.clipPath=`inset(${i*100/n}% -2% ${100-(i+1)*100/n}% -2%)`;if(rain)s.style.color=RAIN[i%RAIN.length];el.append(s)}jitter(el,REST)}
+function slice(el){const t=el.dataset.t,n=9,rain=el.classList.contains("rainbow");for(let i=0;i<n;i++){const s=document.createElement("span");s.className="sl";s.setAttribute("aria-hidden","true");s.dataset.t=t;s.style.clipPath=`inset(${i*100/n}% -2% ${100-(i+1)*100/n}% -2%)`;if(rain)s.style.color=RAIN[i%RAIN.length];el.append(s)}jitter(el,REST)}
 function jitter(el,amt){el.querySelectorAll(".sl").forEach(s=>{const big=rnd()<.3?2.2:1;s.style.transform=`translateX(${((rnd()-.5)*.07*big*amt).toFixed(3)}em)`})}
 $$(".gl").forEach(g=>{slice(g);g.parentElement.addEventListener("pointerenter",()=>jitter(g,1.8));g.parentElement.addEventListener("pointerleave",()=>jitter(g,REST))});
 
