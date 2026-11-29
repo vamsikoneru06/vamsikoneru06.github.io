@@ -1201,15 +1201,20 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 /* ---- dock: a tab bar, icon over label, a lens that marks the tab ---- */
 .dock{border-radius:999px;padding:4px;gap:0;bottom:12px;touch-action:none;-webkit-tap-highlight-color:transparent;background:var(--g-bg);box-shadow:var(--g-sh)}
 .dock.ondark{background:var(--g-bgd);box-shadow:var(--g-shd)}
-.dock a{flex-direction:column;justify-content:center;gap:2px;min-width:60px;padding:5px 10px 4px;border-radius:999px;font:600 10px/1.1 var(--sans);letter-spacing:-.01em;color:rgba(30,30,36,.84);text-shadow:none}
+.dock a{flex-direction:column;justify-content:center;gap:2px;min-width:60px;padding:5px 10px 4px;border-radius:999px;font:600 10px/1.1 var(--sans);letter-spacing:-.01em;color:rgba(30,30,36,.62);text-shadow:none}
 .dock a span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
 .dock svg{width:21px;height:21px}
 .dock a:hover{background:transparent}
 .dock a:hover svg{transform:none}
 .dock a:active svg{transform:scale(.88)}
-.dock a[aria-current=true],.dock a.hov8{color:var(--cob)}
-.dock.ondark a{color:rgba(255,255,255,.9)}
-.dock.ondark a[aria-current=true],.dock.ondark a.hov8{color:#a9b8ff}
+.dock a[aria-current=true],.dock a.hov8{color:var(--ink)}
+.dock.ondark a{color:rgba(255,255,255,.66)}
+.dock.ondark a[aria-current=true],.dock.ondark a.hov8{color:#fff}
+/* tabs under the dragged lens swell, the way the iOS lens magnifies */
+.dock a svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.dock.dragging a.hov8 svg{transform:scale(1.18)}
+/* where real refraction runs, the baked highlight replaces the CSS rim */
+.dock.lgr::before{opacity:.3}
 .dock .lens{top:4px;bottom:4px;border-radius:999px;background:rgba(30,30,36,.08);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.7),inset 0 0 0 .5px rgba(255,255,255,.25);transition:background .3s,box-shadow .3s}
 .dock .lens::before,.dock .lens::after{opacity:0}
 .dock.ondark .lens{background:rgba(255,255,255,.14);box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.12)}
@@ -2383,19 +2388,34 @@ safe("sections",()=>{const root=document.documentElement;
 safe("glass",()=>{const ua=navigator.userAgentData;const chromium=!!(ua&&ua.brands&&ua.brands.some(b=>/Chromium/.test(b.brand)));
  if(!chromium||reduce)return;
  const NS="http://www.w3.org/2000/svg",host=document.createElementNS(NS,"svg");host.setAttribute("width","0");host.setAttribute("height","0");host.setAttribute("aria-hidden","true");host.style.cssText="position:absolute;width:0;height:0;overflow:hidden";document.body.append(host);
- function dmap(w,h,r,bz){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h),d=im.data;
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-r),qy=Math.abs(py)-(h/2-r);
-   const ox=Math.max(qx,0),oy=Math.max(qy,0),out=Math.hypot(ox,oy),dist=-(out+Math.min(Math.max(qx,qy),0)-r);
+ // The glass is a slab whose edge rounds over like a squircle (z = (1-(1-t)^4)^(1/4) across the bezel).
+ // Light entering the curved rim bends by Snell's law (n = 1.5); the sideways shift of each ray becomes a displacement map,
+ // so the content behind is pulled and squeezed at the edge exactly where a real lens would bend it. The flat middle stays clear.
+ const N=1.5,LUT=(()=>{const a=[],K=256;let mx=0;for(let k=0;k<=K;k++){const t=Math.max(k/K,1e-3),u=1-t,z4=1-u**4,z=z4**.25,dz=z4>0?(u**3)/(z4**.75):1e3,
+   th=Math.atan(dz),tr=Math.asin(Math.sin(th)/N),v=Math.tan(th-tr)*(.35+.65*z);a.push(v);if(v>mx)mx=v}return a.map(v=>v/mx)})();
+ const prof=t=>LUT[Math.round(clamp(t)*256)];
+ // signed distance to a rounded rectangle and its outward normal
+ const sdf=(w,h,r,i,j)=>{const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-r),qy=Math.abs(py)-(h/2-r),ox=Math.max(qx,0),oy=Math.max(qy,0),out=Math.hypot(ox,oy);
    let nx,ny;if(qx>0&&qy>0){nx=ox/out;ny=oy/out}else if(qx>qy){nx=1;ny=0}else{nx=0;ny=1}
-   nx*=px<0?-1:1;ny*=py<0?-1:1;const t=clamp(1-dist/bz),m=t*t*(3-2*t),k=(j*w+i)*4;
-   d[k]=128-nx*m*127;d[k+1]=128-ny*m*127;d[k+2]=128;d[k+3]=255}
-  x.putImageData(im,0,0);return c.toDataURL()}
+   return{dist:-(out+Math.min(Math.max(qx,qy),0)-r),nx:nx*(px<0?-1:1),ny:ny*(py<0?-1:1)}};
+ function maps(w,h,r,bz){const mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+  const c1=mk(),c2=mk(),x1=c1.getContext("2d"),x2=c2.getContext("2d"),i1=x1.createImageData(w,h),i2=x2.createImageData(w,h),d=i1.data,e=i2.data;
+  const L=[-.62,-.78];// light from the upper left
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const{dist,nx,ny}=sdf(w,h,r,i,j),k=(j*w+i)*4;
+   const m=dist<bz?prof(dist/bz):0;
+   d[k]=128-nx*m*127;d[k+1]=128-ny*m*127;d[k+2]=128;d[k+3]=255;
+   // specular: a hairline catch-light on the rim, strongest facing the light and (fainter) opposite it, plus a soft glow in the bezel
+   const f=nx*L[0]+ny*L[1],face=f>0?f:-f*.55,line=Math.exp(-Math.max(dist,0)/1.1),glow=Math.exp(-Math.max(dist,0)/(bz*.45));
+   const a=clamp(line*(.18+.82*face**1.6)*.95+glow*face**2*.16);
+   e[k]=e[k+1]=e[k+2]=255;e[k+3]=Math.round(a*255)}
+  x1.putImageData(i1,0,0);x2.putImageData(i2,0,0);return[c1.toDataURL(),c2.toDataURL()]}
  const M26=matchMedia("(max-width:1024px),(hover:none) and (pointer:coarse)");let n=0;
- function build(){host.innerHTML="";const items=[[".dock",M26.matches?99:22,16,42],["#legs",18,14,36]];
+ function build(){host.innerHTML="";const items=[[".dock",M26.matches?99:22,M26.matches?20:16,M26.matches?56:42],["#legs",18,14,36]];
   items.forEach(([sel,r,bz,S])=>{const el=$(sel);if(!el)return;const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h)return;const id="lgf"+(n++);
-  const ch=(sc,res)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="${res}"/>`;
-  host.insertAdjacentHTML("beforeend",`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${dmap(w,h,Math.min(r,h/2),Math.min(bz,h/2.2))}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>${ch(S,"d1")}${ch(S*.9,"d2")}${ch(S*.8,"d3")}<feColorMatrix in="d1" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c1"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c2"/><feColorMatrix in="d3" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="c3"/><feBlend in="c1" in2="c2" mode="screen" result="c12"/><feBlend in="c12" in2="c3" mode="screen"/></filter>`);
-  el.dataset.lgf=`url(#${id}) blur(.6px) saturate(160%)`;applyF(el)})}
+  const ch=(sc,res)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="${res}"/>`,[dm,sp]=maps(w,h,Math.min(r,h/2),Math.min(bz,h/2.2));
+  // a hint of dispersion (red bends least, blue most), kept small so edges don't fringe into colour
+  host.insertAdjacentHTML("beforeend",`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${dm}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>${ch(S*.98,"d1")}${ch(S,"d2")}${ch(S*1.02,"d3")}<feColorMatrix in="d1" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c1"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c2"/><feColorMatrix in="d3" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="c3"/><feBlend in="c1" in2="c2" mode="screen" result="c12"/><feBlend in="c12" in2="c3" mode="screen" result="glass"/><feImage href="${sp}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="spec"/><feBlend in="spec" in2="glass" mode="screen"/></filter>`);
+  el.dataset.lgf=`url(#${id}) blur(.35px) saturate(170%) brightness(1.04)`;el.classList.add("lgr");applyF(el)})}
  const applyF=el=>{const f=el.dataset.lgf;if(!f)return;el.style.backdropFilter=f;el.style.webkitBackdropFilter=f};
   let to;const rb=()=>{clearTimeout(to);to=setTimeout(build,200)};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(build,300));addEventListener("resize",rb);
