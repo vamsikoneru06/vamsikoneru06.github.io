@@ -1,0 +1,26 @@
+Copyright (c) 2026 Mohan Vamsi Koneru. All rights reserved.
+
+This repository holds the source of a personal portfolio website
+(https://vamsikoneru06.github.io/). The code, text, illustrations, logo,
+images and original music in it are the work of Mohan Vamsi Koneru.
+
+You may view the site and read this source. You may not copy, republish,
+redistribute or reuse its design, text, images or music, in whole or in part,
+without written permission. Being publicly visible on GitHub does not grant
+a licence to reuse it.
+
+THIRD-PARTY MATERIAL
+The following are not covered by the notice above and stay under their own
+licences or with their owners:
+
+- GSAP 3.12.5 (GreenSock), loaded from cdnjs: GreenSock "Standard" no-charge licence.
+- three.js r128, loaded from cdnjs: MIT licence.
+- anime.js 3.2.2, loaded from cdnjs: MIT licence.
+- Fonts (Archivo Black, Instrument Serif, Instrument Sans, Silkscreen, Caveat),
+  served by Google Fonts: SIL Open Font License 1.1.
+- Technology and brand logos (Python, PyTorch, AWS, Spotify, GitHub and others)
+  are trademarks of their respective owners. They appear only to name the tools
+  used and imply no endorsement. Icon shapes follow Simple Icons (CC0 1.0).
+- Song titles, artist names and Spotify preview clips belong to their
+  respective rights holders and are referenced through Spotify, with links
+  back to Spotify.

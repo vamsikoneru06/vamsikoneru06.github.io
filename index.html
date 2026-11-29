@@ -3,7 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vamsi Koneru</title>
+<title>Vamsi Koneru · AI/ML, Security &amp; Full-Stack Developer</title>
+<meta name="description" content="Vamsi Koneru (Mohan Vamsi Koneru), B.Tech CSE student at SRM Institute of Science and Technology, Chennai. AI/ML, cybersecurity and full-stack projects.">
+<meta name="author" content="Mohan Vamsi Koneru">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://vamsikoneru06.github.io/">
+<link rel="manifest" href="site.webmanifest">
+<!-- social previews (LinkedIn, WhatsApp, X, Slack, Discord) -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Vamsi Koneru">
+<meta property="og:title" content="Vamsi Koneru · AI/ML, Security &amp; Full-Stack Developer">
+<meta property="og:description" content="B.Tech CSE at SRM, Chennai. 22 projects across security, AI and web, from an LLM inference engine in raw PyTorch to vulnerability scanners.">
+<meta property="og:url" content="https://vamsikoneru06.github.io/">
+<meta property="og:image" content="https://vamsikoneru06.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vamsi Koneru: AI/ML, security and full-stack portfolio">
+<meta property="og:locale" content="en_IN">
+<meta property="profile:first_name" content="Vamsi">
+<meta property="profile:last_name" content="Koneru">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vamsi Koneru · AI/ML, Security &amp; Full-Stack Developer">
+<meta name="twitter:description" content="B.Tech CSE at SRM, Chennai. 22 projects across security, AI and web.">
+<meta name="twitter:image" content="https://vamsikoneru06.github.io/og-image.png">
+<!-- structured data: tells Google who this page is about -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://vamsikoneru06.github.io/#website","url":"https://vamsikoneru06.github.io/","name":"Vamsi Koneru","alternateName":["vamss","vamsikoneru06"],"inLanguage":"en"},
+ {"@type":"ProfilePage","@id":"https://vamsikoneru06.github.io/#page","url":"https://vamsikoneru06.github.io/","name":"Vamsi Koneru · AI/ML, Security & Full-Stack Developer","isPartOf":{"@id":"https://vamsikoneru06.github.io/#website"},"mainEntity":{"@id":"https://vamsikoneru06.github.io/#person"},"dateModified":"2026-11-29"},
+ {"@type":"Person","@id":"https://vamsikoneru06.github.io/#person","name":"Vamsi Koneru","alternateName":["Mohan Vamsi Koneru","M. V. Koneru","vamss"],"url":"https://vamsikoneru06.github.io/","image":"https://vamsikoneru06.github.io/og-image.png",
+  "description":"B.Tech Computer Science and Engineering student building AI/ML, cybersecurity and full-stack systems.",
+  "jobTitle":"Computer Science and Engineering Student",
+  "affiliation":{"@type":"CollegeOrUniversity","name":"SRM Institute of Science and Technology","sameAs":"https://www.srmist.edu.in/"},
+  "homeLocation":{"@type":"Place","name":"Rajahmundry, Andhra Pradesh, India"},
+  "knowsAbout":["Machine Learning","Large Language Models","PyTorch","Retrieval-Augmented Generation","Application Security","Penetration Testing","Digital Forensics","Full-Stack Web Development","FastAPI","Spring Boot","React","Next.js","AWS"],
+  "hasCredential":[
+   {"@type":"EducationalOccupationalCredential","name":"AWS Certified AI Practitioner","credentialCategory":"certification","recognizedBy":{"@type":"Organization","name":"Amazon Web Services"}},
+   {"@type":"EducationalOccupationalCredential","name":"AWS Certified Cloud Practitioner","credentialCategory":"certification","recognizedBy":{"@type":"Organization","name":"Amazon Web Services"}}],
+  "sameAs":["https://github.com/vamsikoneru06","https://www.linkedin.com/in/vamsi-koneru06"]}
+]}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1654,6 +1693,9 @@ wrap.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.player,in
   card.addEventListener("pointermove",mv);card.addEventListener("pointerup",up);card.addEventListener("pointercancel",up);return}
  cancelAnimationFrame(iner);const touch=e.pointerType==="touch";pan={x:e.clientX,y:e.clientY,bx,by,lx:e.clientX,ly:e.clientY,touch};vx=vy=0;if(!touch)wrap.setPointerCapture(e.pointerId)});
 wrap.addEventListener("pointermove",e=>{if(!pan)return;bx=pan.bx+e.clientX-pan.x;if(!pan.touch)by=pan.by+e.clientY-pan.y;vx=e.clientX-pan.lx;vy=pan.touch?0:e.clientY-pan.ly;pan.lx=e.clientX;pan.ly=e.clientY;place();if(Math.abs(vx)>14)$$(".center .gl").forEach(g=>jitter(g,2.4))});
+// phones: a finger on a sticker drags the sticker; the browser must not turn it into a page scroll or snap
+wrap.addEventListener("touchstart",e=>{if(e.target.closest(".card")&&!e.target.closest("button,a,input,label"))e.preventDefault()},{passive:false});
+wrap.addEventListener("touchmove",e=>{if(board.querySelector(".card.drag"))e.preventDefault()},{passive:false});
 const endPan=()=>{if(!pan)return;pan=null;$$(".center .gl").forEach(g=>jitter(g,REST));if(reduce)return;const go=()=>{vx*=.93;vy*=.93;bx+=vx;by+=vy;place();if(Math.abs(vx)+Math.abs(vy)>.3)iner=requestAnimationFrame(go)};go()};
 wrap.addEventListener("pointerup",endPan);wrap.addEventListener("pointercancel",endPan);
 addEventListener("resize",place);
@@ -1667,8 +1709,12 @@ const OWN=[["Paper Planes","paper-planes","#e8609a"],["Hostel Lights","hostel-li
 const PICKS=[["Let It Happen","Tame Impala","068LmtzI6xJJDPfPnMje0U","2cfd4012a9ac9bac50a308cfc17b4173a7a84aae"],["The Less I Know The Better","Tame Impala","6K4t31amVTZDgR3sKmwUJJ","3ad63797e17bda6d46d081049c8c3710e3ab2797"],["Borderline","Tame Impala","5hM5arv9KDbCHS0k9uqwjr","948e21c21e62456db455e20a10435dcdec03a469"],["Eventually","Tame Impala","5M4yti0QxgqJieUYaEXcpw","17c7520f657b355db0b66bdd0037f561887148ac"],["New Person, Same Old Mistakes","Tame Impala","52ojopYMUzeNcudsoz7O9D","5a899c2e48f474ac5cc4cd4472596f328331170a"],["Dracula","Tame Impala","1NXbNEAcPvY5G1xvfN57aA","1540504c085337df72a49c3122b64b278e2d6383"],
  ["Blinding Lights","The Weeknd","0VjIjW4GlUZAMYd2vXMi3b","51c08d92815cce4ac2de94a7335a430b81234624"],["Starboy","The Weeknd, Daft Punk","7MXVkk9YMctZqd1Srtv4MB","57c1238d183c40da3157c2892346f58445b1377c"],["The Hills","The Weeknd","7fBv7CLKzipRk6EC6TWHOB","30a8d26fa2b2e9a5a01007d71783510180e677ab"],["Save Your Tears","The Weeknd","5QO79kh1waicV47BqGRL3g","4bb5ee4441a2342502372f80f78a92cf3fe22549"],["Die For You","The Weeknd","2LBqCSwhJGcFQeTHMVGwy3","e2e1b4ba70ff241ce2ce7283a8f4c3cb086ac0bd"],
  ["Do I Wanna Know?","Arctic Monkeys","5FVd6KXrgO9B3JPmC8OPst","006bc465fe3d1c04dae93a050eca9d402a7322b8"],["505","Arctic Monkeys","0BxE4FqsDD1Ot4YuBXwAPp","24ad19af2d5feeeb0048bff59b4096960b415848"],["Instant Crush","Daft Punk, Julian Casablancas","5o126gjHW5VqsPQb7Rf2IM","cf08d7b1b79f4c1c388ff91fb4b5d610f96b42c7"],["Get Lucky","Daft Punk, Pharrell Williams, Nile Rodgers","2Foc5Q5nqNiosCNqttzHof","3b96453399be48995037f47ca537b0f8985dfaf2"],["Heat Waves","Glass Animals","3USxtqRwSYz57Ewm6wWRMp","3ad42c65bc41d0845369a662a21d0c1e25df67fa"]];
+const HITS=[["Go Easy","Dua Lipa","7koaKeYj2Xkw1vItkRUlX4","5d0d70b6e20a0684330a71d3161b59b1fd184a0e"],["Flower In A Hurricane","Justice, Tame Impala, SZA","4HCOHRCSQelz2GPX8iTamO","cb0328e37a27c1825db0ae890ec249f1ec42adbd"],["Housewife","Tate McRae","2sFepQNyl1WjpROruP8bJ0","724b097d9dc53e0541de27d199adfe3f610944ba"],["expectations","Olivia Rodrigo, Chappell Roan","3XmwAZpIMNpTJy8faw3ajD","cc5b59142bd150799f61068e522f8aaa120d28c9"],["the cure","Olivia Rodrigo","55pBIZO1cqoldeqpp5WR7H","cb81ba83e65dc3ec82c8a85d2dca61adeda847fe"],["Patient Zero","Taylor Swift","11hcBLPtbMp4aQI6zGQLub","3b622221c4b4a6c28ef70ed256b47ef825108142"],["Babydoll","Jamie Miller","1o9mAOmNm3wT2NdyGV1Ard","aaf6fc2f4516963243325a71453dd8582cb4dacf"],["BbY WOW","KAROL G, Judeline, rusowsky","3h5T5JypYU7huFiVYhv1dr","f6ab45a8375c5bcf6f03161edd9f44c1fad501c8"],["Stop The Wedding!","Ashe","7MOO89Qv9AV7VZkt5mcqA8","f7fe3678a39303c44a44bae450f32837f3d1bc90"],["Nicole Kidman","ADÉLA","70cHKK8bHAfJrOGVnfRG9J","68bc3cb0611cfe6569ce56eeb025359233168a69"],["hate that i made you love me","Ariana Grande","20jbSiX29FDX4oQxBXyUEi","9fb8e09c9facc2d9443b6e57ae36d47bf83c01b8"],["Coming Up Roses","Harry Styles","0QPdjsMOUhwouq1NS3HwfQ","03a64c71a3d7477335cd39a069e0e175e65798b6"],["Risk It All","Bruno Mars","5y2ijHECwFYWqcAHKTZgzD","2467ff71a7508c57a62112ee5beb996bd6b9e957"],["Dai Dai","Shakira, Burna Boy","0kosUz0jePvjiz4ctmR6wL","a6955a6725dcf614e9915396987847ea0b509580"],["Animal","KATSEYE","3ouNEk0tv5TTi8VWMe1xbX","65040556453e4f1c76bcefebf54a718521588331"],["SWIM","BTS","68lbSrXDORS51pmyjZv712","acafb81cc609de53b9687a40f214f79d828b6947"],["Loser","Tame Impala","7bxaFZ1O3cHkgLKMsdC3xR","0015e9347a45b62215447eba657b2fc3ce279d2d"],["back to friends","sombr","7qjZnBKE73H4Oxkopwulqe","daf5f9aeeab319f4cf5c17682d75c18cc1e2ae93"],["Man I Need","Olivia Dean","1qbmS6ep2hbBRaEZFpn7BX","0a36635f94b4e44e6e4f5b7edb3f501d458812d9"],["So Easy (To Fall In Love)","Olivia Dean","6sGIMrtIzQjdzNndVxe397","e0ea7353932017364bdb12dc776e89b360abac42"],["WHERE IS MY HUSBAND!","RAYE","55lijDD6OAjLFFUHU9tcDm","0194ff4186a1f53bff2cdf6d7660289ca8eb0e7e"],["Stateside","PinkPantheress, Zara Larsson","1DwscornXpj8fmOmYVlqZt","cc3201e7ed85d09f1683e591fd2eb964ea7247a6"],["Tum Ho Toh","Vishal Mishra, Hansika Pareek","6G8vN5EUtcDxOXOXadF6kp","40919c7f010551fc06f41816a00d8b8556aa039a"],["Gehra Hua","Arijit Singh, Shashwat Sachdev","5MCbGWnNLLjoHpbDO3BOgi","9c80002f857704f4714018cdf465a9134d657d23"],["Veezha Veera","Sai Abhyankkar, Tippu","0cTtcAijZMezfKNEAM2Wr6","f0560cab9e38878d91f89e00c13e6bc42e43486e"]];
+const ANI=[["One Name","Anirudh Ravichander, Super Subu","3eYaxbCWJ9gj4OqGVekwgm","186200206f8f46ea30dc59c9079f506273150c86"],["Ala Bolelo","Anirudh Ravichander, Arunraja Kamaraj","2mrFZyyfPr5hFUoeJD8GqZ","c5febe5c5fcae5e72655164ed4e3f2720245e655"],["Putaapu Gang","Anirudh Ravichander, Thamizh Aadhavan","55ePB3CmrchPFWCZKWZvhW","5be977596b30f1a5c911d8e06c7e1998584f069f"],["Bindaas","Anirudh Ravichander, Deepthi Suresh","42XT1ZPONGnwbQsc4EPnoY","c3f2b94c272527393ec2588add64fc9c44a41c29"],["One Sun One Moon","Anirudh Ravichander, Super Subu","5JWHSTAUiaCSeWwWlaVnyg","f99356a56d270555fb78ecf912f1deef3ddb25aa"],["Raga of Revenge","Anirudh Ravichander","6bbJpVAKx6JPAKaMFmaxvC","4e75ce0b1f61b79de8644823f86d5652a2cf3bd7"],["Hangova","Anirudh Ravichander, Heisenberg","1W8MIxJT69pJTJpAbmIBGM","9abe1078fb8de1f4eff4551852225ba7e984219e"],["Aaya Sher","Anirudh Ravichander","3QcmWYoVYXbV1gTKP5rK9v","fc6f9e195816c177ab09e0d4bef12188387fad6f"],["Yeshanagula","Anirudh Ravichander","2wybTm9sMnaT1mI0gO0X2t","bc738ae5ceac9de9a0bf67e3f4d2208eb97769a2"]];
 const ACOL=a=>/^Tame Impala/.test(a)?"#63c2b3":/^The Weeknd/.test(a)?"#a67af4":"#f4d660";
-const PREV=PICKS.map(([t,a,id,h])=>({t,a,sp:id,pv:true,d:30,c:ACOL(a),src:"https://p.scdn.co/mp3-preview/"+h}));
+const PREV=PICKS.map(([t,a,id,h])=>({t,a,sp:id,pv:true,d:30,c:ACOL(a),src:"https://p.scdn.co/mp3-preview/"+h}))
+ .concat(HITS.map(([t,a,id,h])=>({t,a,sp:id,pv:true,hit:"hits",d:30,c:"#e8609a",src:"https://p.scdn.co/mp3-preview/"+h})))
+ .concat(ANI.map(([t,a,id,h])=>({t,a,sp:id,pv:true,hit:"ani",d:30,c:"#f0a04a",src:"https://p.scdn.co/mp3-preview/"+h})));
 let tracks=OWN.concat(PREV),ti=0;
 const fmtT=s=>!isFinite(s)||s<0?"--:--":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),esc=s=>s.replace(/[<>&"]/g,"");
 const sub=k=>k.pv?k.a.split(",")[0]+" · Preview":k.a==="Original"?"Vamsi · Original":"Your file";
@@ -1676,8 +1722,8 @@ const row=(k,i,n)=>`<li><button type="button" data-i="${i}" style="--sc:${k.c}" 
 // durations for the originals: read only each file's header
 OWN.forEach(k=>{const a=new Audio();a.preload="metadata";a.src=k.src;a.addEventListener("loadedmetadata",()=>{k.d=a.duration;renderList();if(tracks[ti]===k)$("#pdur").textContent=fmtT(a.duration)},{once:true})});
 function renderList(){let n=0;$("#ptracks").innerHTML=tracks.map((k,i)=>k.pv?"":row(k,i,++n)).join("");renderPicks()}
-const CHIPS=[["all","All"],["Tame Impala","Tame Impala"],["The Weeknd","The Weeknd"],["more","More"]];let pickA="all";
-const inChip=k=>pickA==="all"||(pickA==="more"?!/^(Tame Impala|The Weeknd)/.test(k.a):k.a.startsWith(pickA));
+const CHIPS=[["all","All"],["hits","2026 hits"],["ani","Anirudh"],["Tame Impala","Tame Impala"],["The Weeknd","The Weeknd"],["more","More"]];let pickA="all";
+const inChip=k=>pickA==="all"||(pickA==="hits"||pickA==="ani"?k.hit===pickA:pickA==="more"?!k.hit&&!/^(Tame Impala|The Weeknd)/.test(k.a):!k.hit&&k.a.startsWith(pickA));
 function renderPicks(){$("#pchips").innerHTML=CHIPS.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${pickA===k}">${l}</button>`).join("");
  let n=0;$("#spicks").innerHTML=tracks.map((k,i)=>k.pv?(n++,inChip(k)?row(k,i,n):""):"").join("")}
 function setProg(f){$("#pfill").style.transform=`scaleX(${f})`;pl.style.setProperty("--p",f.toFixed(3));$("#pbar").setAttribute("aria-valuenow",Math.round(f*100))}
@@ -2360,6 +2406,8 @@ safe("sections",()=>{const root=document.documentElement;
   if(!fresh&&now-doneT<900)return;
   const j=i+dir;if(j<0||j>=g.length)return;go(dir>0?g[j].top:g[j].end)}
  addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const dir=Math.sign(e.deltaY);if(!dir||innerScroll(e.target,dir))return;
+  // the open song list keeps the wheel even at its ends, so scrolling songs never moves the page
+  if(e.target.closest&&e.target.closest(".plist")){e.preventDefault();return}
   const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;step(e,dir,d)},{passive:false});
  addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,button,a,[contenteditable],.key,#keys"))return;
   const k=e.key,dir=k==="ArrowDown"||k==="PageDown"||(k===" "&&!e.shiftKey)?1:k==="ArrowUp"||k==="PageUp"||(k===" "&&e.shiftKey)?-1:0;if(!dir)return;
