@@ -1184,54 +1184,27 @@ body>section{scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 @media(prefers-reduced-motion:reduce){.card,.card:hover{transform:rotate(var(--r,0deg)) scale(var(--z,1))}}
 </style>
 <style id="v8">
-/* ===== v8 · iOS 26 Liquid Glass dock on phones and tablets =====
-   Only the dock: it becomes a tab bar with a lens you can drag, and its lit rim follows the light
-   (scroll position, and device tilt where the browser allows it). */
+/* ===== v8 · liquid-glass dock =====
+   The dock keeps its original look (icons, rounded glass, the raised pill that slides and squashes).
+   On top: real refraction where the browser can do it (see the "glass" script), a lit rim that follows the light,
+   and on touch screens a lens you can drag along the bar. */
 @media (max-width:1024px),(hover:none) and (pointer:coarse){
-:root{--lga:135deg;--lsx:1.5px;--lsy:1.5px;--nsx:-1.5px;--nsy:-1.5px;
- --g-bg:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));
- --g-bgd:linear-gradient(180deg,rgba(72,72,82,.42),rgba(26,26,32,.34));
- --g-bf:blur(10px) saturate(210%) brightness(1.05);
- --g-sh:inset 0 0 0 .5px rgba(255,255,255,.42),inset var(--lsx) var(--lsy) 1px -.5px rgba(255,255,255,.95),inset var(--nsx) var(--nsy) 1px -.5px rgba(255,255,255,.45),inset 0 0 14px rgba(255,255,255,.18),0 10px 28px -10px rgba(16,16,20,.32),0 1px 3px rgba(16,16,20,.08);
- --g-shd:inset 0 0 0 .5px rgba(255,255,255,.2),inset var(--lsx) var(--lsy) 1px -.5px rgba(255,255,255,.6),inset var(--nsx) var(--nsy) 1px -.5px rgba(255,255,255,.22),inset 0 0 14px rgba(255,255,255,.06),0 12px 30px -10px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.2)}
-
-/* ---- the dock's rim turns with the light ---- */
-.dock.lg::before{background:linear-gradient(var(--lga),rgba(255,255,255,.85),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 60%,rgba(255,255,255,.4))}
-
-/* ---- dock: a tab bar, icon over label, a lens that marks the tab ---- */
-.dock{border-radius:999px;padding:4px;gap:0;bottom:12px;touch-action:none;-webkit-tap-highlight-color:transparent;background:var(--g-bg);box-shadow:var(--g-sh)}
-.dock.ondark{background:var(--g-bgd);box-shadow:var(--g-shd)}
-.dock a{flex-direction:column;justify-content:center;gap:2px;min-width:60px;padding:5px 10px 4px;border-radius:999px;font:600 10px/1.1 var(--sans);letter-spacing:-.01em;color:rgba(30,30,36,.62);text-shadow:none}
-.dock a span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
-.dock svg{width:21px;height:21px}
-.dock a:hover{background:transparent}
-.dock a:hover svg{transform:none}
-.dock a:active svg{transform:scale(.88)}
-.dock a[aria-current=true],.dock a.hov8{color:var(--ink)}
-.dock.ondark a{color:rgba(255,255,255,.66)}
-.dock.ondark a[aria-current=true],.dock.ondark a.hov8{color:#fff}
-/* tabs under the dragged lens swell, the way the iOS lens magnifies */
+:root{--lga:135deg}
+/* the rim turns with the light (scroll, and device tilt where allowed) */
+.dock.lg::before{background:linear-gradient(var(--lga),rgba(255,255,255,.6),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.28))}
+.dock{touch-action:none;-webkit-tap-highlight-color:transparent}
+/* dark glass keeps a little smoke in it, so white icons still read over bright things behind it */
+.dock.ondark{background:linear-gradient(180deg,rgba(44,44,52,.46),rgba(18,18,24,.56))}
+.dock a.hov8{color:var(--ink)}
+.dock.ondark a.hov8{color:#fff}
+/* while a finger drags it, the pill lifts out of the bar as clear glass and the icon under it swells */
+.dock .lens{transition:background .3s,box-shadow .3s}
+.dock.dragging .lens,.dock.ondark.dragging .lens{background:rgba(255,255,255,.1);-webkit-backdrop-filter:saturate(160%) brightness(1.12);backdrop-filter:saturate(160%) brightness(1.12);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.75),inset 2px 2px 2px -1px #fff,inset -2px -2px 3px -1px rgba(255,255,255,.6),inset 0 0 18px rgba(255,255,255,.28),0 12px 28px -8px rgba(0,0,0,.35)}
 .dock a svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .dock.dragging a.hov8 svg{transform:scale(1.18)}
-/* where real refraction runs, the baked highlight replaces the CSS rim */
-.dock.lgr::before{opacity:.3}
-.dock .lens{top:4px;bottom:4px;border-radius:999px;background:rgba(30,30,36,.08);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.7),inset 0 0 0 .5px rgba(255,255,255,.25);transition:background .3s,box-shadow .3s}
-.dock .lens::before,.dock .lens::after{opacity:0}
-.dock.ondark .lens{background:rgba(255,255,255,.14);box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.12)}
-/* while a finger drags it, the lens lifts out of the bar as clear glass */
-.dock.dragging .lens,.dock.ondark.dragging .lens{background:rgba(255,255,255,.1);-webkit-backdrop-filter:saturate(160%) brightness(1.12);backdrop-filter:saturate(160%) brightness(1.12);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.75),inset 2px 2px 2px -1px #fff,inset -2px -2px 3px -1px rgba(255,255,255,.6),inset 0 0 18px rgba(255,255,255,.28),0 12px 28px -8px rgba(0,0,0,.35)}
-
 }
-/* phones: the tab bar spans the width and the tabs share it */
-@media (max-width:640px){
-.dock{left:10px;right:10px;transform:none;max-width:none}
-.dock a{flex:1 1 0;min-width:0;padding:5px 0 4px}
-}
-@media (max-width:359px){.dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.dock a{padding:11px 0}}
-/* Reduce Transparency: solid surfaces, same shapes */
-@media (max-width:1024px),(hover:none) and (pointer:coarse){@media (prefers-reduced-transparency:reduce){
-:root{--g-bg:#f4f3ee;--g-bgd:#26262c}
-}}
+/* where real refraction runs, the baked highlight replaces most of the CSS rim */
+.dock.lgr::before{opacity:.35}
 </style>
 
 </head>
@@ -2410,12 +2383,12 @@ safe("glass",()=>{const ua=navigator.userAgentData;const chromium=!!(ua&&ua.bran
    e[k]=e[k+1]=e[k+2]=255;e[k+3]=Math.round(a*255)}
   x1.putImageData(i1,0,0);x2.putImageData(i2,0,0);return[c1.toDataURL(),c2.toDataURL()]}
  const M26=matchMedia("(max-width:1024px),(hover:none) and (pointer:coarse)");let n=0;
- function build(){host.innerHTML="";const items=[[".dock",M26.matches?99:22,M26.matches?20:16,M26.matches?56:42],["#legs",18,14,36]];
+ function build(){host.innerHTML="";const items=[[".dock",22,18,48],["#legs",18,14,36]];
   items.forEach(([sel,r,bz,S])=>{const el=$(sel);if(!el)return;const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h)return;const id="lgf"+(n++);
   const ch=(sc,res)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="${res}"/>`,[dm,sp]=maps(w,h,Math.min(r,h/2),Math.min(bz,h/2.2));
   // a hint of dispersion (red bends least, blue most), kept small so edges don't fringe into colour
   host.insertAdjacentHTML("beforeend",`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${dm}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>${ch(S*.98,"d1")}${ch(S,"d2")}${ch(S*1.02,"d3")}<feColorMatrix in="d1" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c1"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="c2"/><feColorMatrix in="d3" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="c3"/><feBlend in="c1" in2="c2" mode="screen" result="c12"/><feBlend in="c12" in2="c3" mode="screen" result="glass"/><feImage href="${sp}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="spec"/><feBlend in="spec" in2="glass" mode="screen"/></filter>`);
-  el.dataset.lgf=`url(#${id}) blur(.35px) saturate(170%) brightness(1.04)`;el.classList.add("lgr");applyF(el)})}
+  el.dataset.lgf=`url(#${id}) blur(${sel===".dock"?1.6:.6}px) saturate(170%) brightness(1.04)`;el.classList.add("lgr");applyF(el)})}
  const applyF=el=>{const f=el.dataset.lgf;if(!f)return;el.style.backdropFilter=f;el.style.webkitBackdropFilter=f};
   let to;const rb=()=>{clearTimeout(to);to=setTimeout(build,200)};
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(build,300));addEventListener("resize",rb);
@@ -2494,9 +2467,8 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,root=documen
 const safe=(n,f)=>{try{f()}catch(e){console.warn("v8 "+n,e)}};
 // the light: the dock's lit rim turns slowly as you scroll, and with the phone's tilt where that needs no permission
 safe("light",()=>{if(reduce)return;let tilt=0,raf=0;
- const set=()=>{raf=0;if(!M26.matches)return;const a=135+28*Math.sin(scrollY/420)+tilt,t=a*Math.PI/180,k=1.6,x=Math.sin(t)*k,y=-Math.cos(t)*k;
-  root.style.setProperty("--lga",a.toFixed(1)+"deg");root.style.setProperty("--lsx",x.toFixed(2)+"px");root.style.setProperty("--lsy",y.toFixed(2)+"px");
-  root.style.setProperty("--nsx",(-x).toFixed(2)+"px");root.style.setProperty("--nsy",(-y).toFixed(2)+"px")};
+ const set=()=>{raf=0;if(!M26.matches)return;const a=135+28*Math.sin(scrollY/420)+tilt;
+  root.style.setProperty("--lga",a.toFixed(1)+"deg")};
  const q=()=>{if(!raf)raf=requestAnimationFrame(set)};
  addEventListener("scroll",q,{passive:true});
  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function")
